@@ -1,10 +1,11 @@
+
 import moduleStyles from "./st6sim.module.css";
 
-void moduleStyles;
-
 const styles = new Proxy<Record<string, string>>({}, {
-  get: (_target, name) => (typeof name === "string" ? `st6-${name}` : undefined),
+  get: (_target, name) => {
+    if (typeof name !== "string") return undefined;
+    return moduleStyles[`st6-${name}`] ?? "";
+  },
 });
 
 export default styles;
-

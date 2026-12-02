@@ -1,9 +1,11 @@
+
 import moduleStyles from "./ma2sim.module.css";
 
-void moduleStyles;
-
 const styles = new Proxy<Record<string, string>>({}, {
-  get: (_target, name) => (typeof name === "string" ? `ma2-${name}` : undefined),
+  get: (_target, name) => {
+    if (typeof name !== "string") return undefined;
+    return moduleStyles[`ma2-${name}`] ?? "";
+  },
 });
 
 export default styles;
