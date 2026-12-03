@@ -70,7 +70,64 @@ function HomeSimulation() {
     {showCalculations && <div className="mt-3 rounded-lg border border-stone-200 bg-white p-3 text-xs leading-6 text-slate-600"><p className="font-semibold text-[#1f2937]">Forward-pass calculation</p><p className="mt-1">z = Σ(input × weight) + bias, then apply {activation} to each neuron.</p><p>Current output: {values.join(', ')}</p></div>}
   </div>
 }
-function Home() { return <><section className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-16 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-8 lg:pt-24"><div><div className="mb-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] text-[#800000]"><span className="size-2 rounded-full bg-[#800000]" /> SPIT · AI-DL VIRTUAL LAB</div><h1 className="max-w-2xl font-serif text-5xl font-semibold leading-[1.06] tracking-tight text-[#1f2937] md:text-6xl">Learn AI by <span className="text-[#800000]">experimenting.</span></h1><p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">Explore 30 carefully sequenced experiments across mathematics, statistics, machine learning, deep learning, and artificial intelligence.</p><div className="mt-8 flex flex-wrap gap-3"><Link href="/experiments" className="flex items-center gap-2 rounded-lg bg-[#800000] px-5 py-3 text-sm font-semibold text-white hover:bg-[#990000]">Explore experiments <ArrowRight className="size-4" /></Link><Link href="/domains" className="rounded-lg border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700">Explore domains</Link></div><div className="mt-10 flex items-center gap-6 text-sm text-slate-500"><span><strong className="block text-xl text-[#1f2937]">30</strong>Experiments</span><span><strong className="block text-xl text-[#1f2937]">5</strong>Domains</span><span><strong className="block text-xl text-[#1f2937]">₹0</strong>Always free</span></div></div><HomeSimulation /></section><section className="border-y border-stone-200 bg-white"><div className="mx-auto max-w-7xl px-5 py-14 lg:px-8"><div className="mb-8 flex items-end justify-between"><div><p className="text-xs font-bold uppercase tracking-[.16em] text-[#800000]">Choose your path</p><h2 className="mt-2 font-serif text-3xl font-semibold">Build understanding, one domain at a time.</h2></div><Link href="/domains" className="hidden text-sm font-semibold text-[#800000] sm:block">View all domains <ArrowRight className="ml-1 inline size-4" /></Link></div><div className="grid gap-4 md:grid-cols-3">{domains.slice(0, 3).map((domain) => { const Icon = icons[domain]; return <Link key={domain} href={`/domains/${domain.toLowerCase().replaceAll(' ', '-')}`} className="rounded-xl border border-stone-200 p-5 hover:border-[#800000]"><Icon className="size-5 text-[#800000]" /><h3 className="mt-4 font-serif text-xl font-semibold">{domain}</h3><p className="mt-2 text-sm leading-6 text-slate-500">{domainDescriptions[domain]}</p></Link> })}</div></div></section></> }
+function Home() {
+  return (
+    <>
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-16 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-8 lg:pt-24">
+        <div>
+          <div className="mb-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] text-[#800000]">
+            <span className="size-2 rounded-full bg-[#800000]" /> SPIT · AI-DL VIRTUAL LAB
+          </div>
+          <h1 className="max-w-2xl font-serif text-5xl font-semibold leading-[1.06] tracking-tight text-[#1f2937] md:text-6xl">
+            Learn AI by <span className="text-[#800000]">experimenting.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+            Explore 38 carefully sequenced experiments across mathematics, statistics, machine learning, deep learning, and artificial intelligence.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/experiments" className="flex items-center gap-2 rounded-lg bg-[#800000] px-5 py-3 text-sm font-semibold text-white hover:bg-[#990000]">
+              Explore experiments <ArrowRight className="size-4" />
+            </Link>
+            <Link href="/domains" className="rounded-lg border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700">
+              Explore domains
+            </Link>
+          </div>
+          <div className="mt-10 flex items-center gap-6 text-sm text-slate-500">
+            <span><strong className="block text-xl text-[#1f2937]">38</strong>Experiments</span>
+            <span><strong className="block text-xl text-[#1f2937]">5</strong>Domains</span>
+            <span><strong className="block text-xl text-[#1f2937]">₹0</strong>Always free</span>
+          </div>
+        </div>
+        <HomeSimulation />
+      </section>
+      <section className="border-y border-stone-200 bg-white">
+        <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8">
+          <div className="mb-8 flex items-end justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[.16em] text-[#800000]">Choose your path</p>
+              <h2 className="mt-2 font-serif text-3xl font-semibold">Build understanding, one domain at a time.</h2>
+            </div>
+            <Link href="/domains" className="hidden text-sm font-semibold text-[#800000] sm:block">
+              View all domains <ArrowRight className="ml-1 inline size-4" />
+            </Link>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {domains.slice(0, 3).map((domain) => {
+              const Icon = icons[domain];
+              return (
+                <Link key={domain} href={`/domains/${domain.toLowerCase().replaceAll(' ', '-')}`} className="rounded-xl border border-stone-200 p-5 hover:border-[#800000]">
+                  <Icon className="size-5 text-[#800000]" />
+                  <h3 className="mt-4 font-serif text-xl font-semibold">{domain}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-500">{domainDescriptions[domain]}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
 
 const quizQuestions = (experiment: Experiment, phase: 'pre' | 'post') => [{ question: `Which statement best describes ${experiment.title.toLowerCase()}?`, options: ['It connects assumptions to observable behavior.', 'It removes the need for data.', 'It always produces a perfect result.'], answer: 0, explanation: 'Good experiments connect assumptions, parameters, and observations.' }, { question: 'What should a student do before changing a parameter?', options: ['Record a prediction.', 'Skip the theory.', 'Delete the baseline.'], answer: 0, explanation: 'A baseline and prediction make comparisons meaningful.' }, { question: phase === 'pre' ? 'What is the purpose of a pre-test?' : 'What is the purpose of a post-test?', options: ['Check understanding before or after the activity.', 'Replace the simulation.', 'Hide all results.'], answer: 0, explanation: 'The tests make learning progress visible.' }]
 function QuizSection({ experiment, phase }: { experiment: Experiment; phase: 'pre' | 'post' }) { const questions = quizQuestions(experiment, phase); const [answers, setAnswers] = useState<number[]>([]); const [submitted, setSubmitted] = useState(false); const score = answers.reduce((total, answer, index) => total + (answer === questions[index]?.answer ? 1 : 0), 0); return <div><p className="text-sm leading-7 text-slate-600">Choose one answer per question, then check your work for immediate explanations.</p><div className="mt-6 flex flex-col gap-5">{questions.map((item, index) => <fieldset key={item.question} className="rounded-xl border border-stone-200 bg-white p-5"><legend className="max-w-full font-semibold text-[#1f2937]">{index + 1}. {item.question}</legend><div className="mt-4 flex flex-col gap-2">{item.options.map((option, optionIndex) => <label key={option} className="flex cursor-pointer items-center gap-3 rounded-lg border border-stone-200 p-3 text-sm hover:bg-[#fffaf7]"><input type="radio" name={`${phase}-${index}`} checked={answers[index] === optionIndex} onChange={() => setAnswers((current) => { const next = [...current]; next[index] = optionIndex; return next })} />{option}</label>)}</div>{submitted && <p className={`mt-3 text-sm ${answers[index] === item.answer ? 'text-green-700' : 'text-red-700'}`}>{answers[index] === item.answer ? 'Correct.' : 'Review this answer.'} {item.explanation}</p>}</fieldset>)}</div><div className="mt-6 flex flex-wrap items-center gap-3"><button onClick={() => setSubmitted(true)} disabled={answers.length !== questions.length} className="rounded-lg bg-[#800000] px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">Check answers</button><button onClick={() => { setAnswers([]); setSubmitted(false) }} className="flex items-center gap-2 rounded-lg border border-stone-300 px-4 py-2.5 text-sm font-semibold"><RotateCcw className="size-4" />Retry</button>{submitted && <span className="text-sm font-semibold text-[#800000]">Score: {score}/{questions.length}</span>}</div></div> }

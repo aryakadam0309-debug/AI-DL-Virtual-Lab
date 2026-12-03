@@ -117,7 +117,6 @@ export default function Dl9Sim() {
         });
 
         if (cancelled) {
-          loadedModel.dispose?.();
           return;
         }
 

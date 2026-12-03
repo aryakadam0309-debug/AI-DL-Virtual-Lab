@@ -1,0 +1,245 @@
+.splitRows {
+  display: grid;
+  gap: 12px;
+}
+
+.splitRows > div {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+
+.splitRows strong {
+  color: #39252b;
+  font-size: 11px;
+}
+
+.sampleDots {
+  display: grid;
+  grid-template-columns: repeat(10, 7px);
+  gap: 4px;
+}
+
+.sampleDot,
+.foldDots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.classZero {
+  background: #3d7191;
+}
+
+.classOne {
+  background: #a24d64;
+}
+
+.testDot {
+  background: white;
+  border: 1.5px solid currentColor;
+}
+
+.sampleDot.testDot.classZero,
+.foldDots .classZero {
+  color: #3d7191;
+}
+
+.sampleDot.testDot.classOne,
+.foldDots .classOne {
+  color: #a24d64;
+}
+
+.note {
+  margin: 10px 0 0;
+  color: #806e72;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.foldRows {
+  display: grid;
+  gap: 5px;
+}
+
+.foldRow {
+  display: grid;
+  grid-template-columns: 55px minmax(0, 1fr) 55px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid #ead8d3;
+  border-radius: 7px;
+  background: #fffdfb;
+  color: #806e72;
+  text-align: left;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.foldRow strong {
+  color: #39252b;
+}
+
+.foldRow > span:last-child {
+  text-align: right;
+}
+
+.selectedFold {
+  border-color: #74243a;
+  background: #f8eee8;
+  color: #74243a;
+}
+
+.foldDots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.metric {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 7px;
+  background: #fffaf5;
+}
+
+.metric span {
+  color: #806e72;
+  font-size: 9px;
+}
+
+.metric strong {
+  color: #74243a;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.confusion {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  text-align: center;
+}
+
+.confusion caption {
+  margin-bottom: 5px;
+  color: #806e72;
+  text-align: left;
+}
+
+.confusion th,
+.confusion td {
+  padding: 7px 5px;
+  border: 1px solid #ead8d3;
+}
+
+.confusion th {
+  background: #f8eee8;
+  color: #39252b;
+}
+
+.confusion td {
+  color: #74243a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.confusion small {
+  display: block;
+  color: #806e72;
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.rocChart {
+  max-width: 420px;
+  margin: 0 auto 10px;
+}
+
+.chanceLine {
+  stroke: #bca8a7;
+  stroke-dasharray: 4 4;
+  stroke-width: 1.2;
+}
+
+.foldScores {
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  min-height: 105px;
+}
+
+.foldScore {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #806e72;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.foldScore i {
+  display: flex;
+  width: 100%;
+  height: 56px;
+  align-items: end;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+  background: #e4edf2;
+}
+
+.foldScore i b {
+  display: block;
+  width: 100%;
+  min-height: 2px;
+  background: #3d7191;
+}
+
+.foldScore strong {
+  color: #39252b;
+  font-size: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.activeFoldScore {
+  border-color: #74243a;
+  background: #f8eee8;
+}
+
+.activeFoldScore i b {
+  background: #74243a;
+}
+
+@media (max-width: 520px) {
+  .splitRows > div {
+    grid-template-columns: 1fr;
+  }
+
+  .sampleDots {
+    grid-template-columns: repeat(10, 6px);
+    gap: 3px;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

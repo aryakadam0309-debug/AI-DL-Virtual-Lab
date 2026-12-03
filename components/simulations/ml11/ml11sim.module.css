@@ -1,0 +1,459 @@
+.controlsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.datasetActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #806e72;
+  font-size: 11px;
+}
+
+.stepControl {
+  grid-column: span 2;
+}
+
+.ensembleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.methodPanel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  border-top: 4px solid var(--method-color);
+}
+
+.forestPanel {
+  --method-color: #74243a;
+}
+
+.adaPanel {
+  --method-color: #3d7191;
+}
+
+.gradientPanel {
+  --method-color: #c17d32;
+}
+
+.methodHeader {
+  min-height: 126px;
+}
+
+.methodNumber {
+  color: var(--method-color);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+}
+
+.methodHeader h3 {
+  margin: 4px 0;
+  color: #39252b;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.methodHeader p {
+  margin: 0;
+  color: #806e72;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.accuracyRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.accuracyRow > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px;
+  border: 1px solid #ead8d3;
+  border-radius: 8px;
+  background: #fffaf5;
+}
+
+.accuracyRow span {
+  color: #806e72;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.accuracyRow strong {
+  color: var(--method-color);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.boundaryPlot {
+  overflow: visible;
+  border-radius: 7px;
+}
+
+.plotFrame {
+  fill: none;
+  stroke: #bca8a7;
+  stroke-width: 1;
+}
+
+.classZero,
+.classOne,
+.boundaryKey i,
+.weightLegend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgb(57 37 43 / 18%);
+  border-radius: 50%;
+}
+
+.classZero {
+  background: #376f8d;
+}
+
+.classOne {
+  background: #b9583e;
+}
+
+.boundaryKey,
+.weightLegend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.boundaryKey i {
+  border-radius: 3px;
+  background: #e4edf2;
+}
+
+.weightLegend i {
+  width: 14px;
+  height: 14px;
+  background: #3d7191;
+}
+
+.processSection {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid #ead8d3;
+}
+
+.processSection h4 {
+  margin: 0;
+  color: #39252b;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.processNote,
+.methodFootnote,
+.chartCaption {
+  margin: 0;
+  color: #806e72;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.treeViewport {
+  overflow-x: auto;
+  padding: 8px 4px 2px;
+}
+
+.treeBranch {
+  min-width: 0;
+  text-align: center;
+}
+
+.treeNode {
+  display: inline-flex;
+  max-width: 100%;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 7px;
+  border: 1px solid #d9c4bd;
+  border-radius: 7px;
+  background: #fffaf5;
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.treeNode strong {
+  color: #39252b;
+  font-size: 9px;
+}
+
+.treeNode span {
+  color: #806e72;
+}
+
+.treeSplit {
+  background: #f7eee9;
+}
+
+.treeLeaf {
+  border-color: #c9d8de;
+  background: #f0f5f6;
+}
+
+.treeChildren {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.treeChild {
+  min-width: 0;
+  padding-top: 5px;
+  border-top: 1px solid #d9c4bd;
+}
+
+.treeChild > small {
+  display: block;
+  margin-bottom: 4px;
+  color: #806e72;
+  font-size: 8px;
+}
+
+.voteSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 7px;
+  background: #f8eee8;
+}
+
+.voteSummary > strong {
+  color: #39252b;
+  font-size: 10px;
+}
+
+.voteSummary p {
+  margin: 0;
+  color: #806e72;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.voteList {
+  display: flex;
+  max-height: 75px;
+  flex-wrap: wrap;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.voteList span {
+  padding: 3px 5px;
+  border-radius: 5px;
+  font-size: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.voteZero {
+  background: #e4edf2;
+  color: #29546c;
+}
+
+.voteOne {
+  background: #f5e4df;
+  color: #8d3f2d;
+}
+
+.weightList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weightList li {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 1fr auto;
+  align-items: center;
+  gap: 7px;
+  color: #806e72;
+  font-size: 9px;
+}
+
+.weightList li strong {
+  color: #39252b;
+  font-variant-numeric: tabular-nums;
+}
+
+.weightTrack {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e8e3df;
+}
+
+.weightTrack i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #3d7191;
+}
+
+.residualChart {
+  max-height: 112px;
+}
+
+.zeroLine,
+.chartTick {
+  stroke: #d7cac4;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.chartCaption {
+  margin-top: 2px;
+}
+
+.comparisonPanel {
+  padding: 18px;
+}
+
+.errorChart {
+  max-height: 300px;
+}
+
+.lineKey {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.comparisonSummary {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f8eee8;
+  color: #5a454a;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.methodFootnote {
+  padding-top: 4px;
+}
+
+@media (max-width: 1050px) {
+  .ensembleGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .ensembleGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .methodHeader {
+    min-height: 0;
+  }
+
+  .stepControl {
+    grid-column: auto;
+  }
+
+  .datasetActions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.methodPanel > .accuracyRow,
+.methodPanel > .processSection,
+.methodPanel > .methodFootnote,
+.methodPanel > .methodLegend,
+.comparisonPanel > .comparisonSummary {
+  display: none;
+}
+
+.methodHeader {
+  min-height: 92px;
+}
+
+.methodHeader h3 {
+  margin-top: 0;
+}
+
+.simpleResults {
+  padding: 12px 16px;
+}
+
+.simpleResults h3 {
+  margin: 0 0 8px;
+}
+
+.simpleResults table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: left;
+}
+
+.simpleResults th,
+.simpleResults td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #ead8d3;
+}
+
+.simpleResults thead th {
+  color: #806e72;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.simpleResults tbody th {
+  color: #39252b;
+  font-weight: 650;
+}
+
+.simpleResults tbody td {
+  color: #74243a;
+  font-variant-numeric: tabular-nums;
+}
+
+.simpleResults p {
+  margin: 7px 0 0;
+  color: #806e72;
+  font-size: 10px;
+}
+
+.sharedLegend {
+  margin: 0;
+}
+
+.callout {
+  padding: 11px 14px;
+}
+
+.callout p {
+  font-size: 11px;
+}

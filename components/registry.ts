@@ -23,6 +23,16 @@ import Dl7Sim from "./simulations/dl7";
 import Dl8Sim from "./simulations/dl8";
 import Dl9Sim from "./simulations/dl9";
 import { Ml1Sim } from "./simulations/ml1";
+import { Ml4Sim } from "./simulations/ml4";
+import { Ml6Sim } from "./simulations/ml6";
+import { Ml7Sim } from "./simulations/ml7";
+import { Ml2Sim } from "./simulations/ml2";
+import { Ml3Sim } from "./simulations/ml3";
+import { Ml5Sim } from "./simulations/ml5";
+import { Ml8Sim } from "./simulations/ml8";
+import { Ml9Sim } from "./simulations/ml9";
+import { Ml10Sim } from "./simulations/ml10";
+import { Ml11Sim } from "./simulations/ml11";
 
 export const simulationRegistry: Record<string, ComponentType> = {
   ma1: Ma1Sim,
@@ -48,4 +58,14 @@ export const simulationRegistry: Record<string, ComponentType> = {
 "dl8": Dl8Sim,
 "dl9": Dl9Sim,
 ml1: Ml1Sim,
+ml2: Ml2Sim,
+ml3: Ml3Sim,
+ml4: Ml4Sim,
+ml5: Ml5Sim,
+ml6: Ml6Sim,
+ml7: Ml7Sim,
+ml8: Ml8Sim,
+ml9: Ml9Sim,
+ml10: Ml10Sim,
+ml11: Ml11Sim,
 };

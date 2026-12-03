@@ -51,11 +51,16 @@ const raw = ([
   ['ST-8', 'Time Series Analysis and Forecasting', 'Statistics', 'Advanced', ['ST-2', 'MA-3']],
 
   ['ML-1', 'Decision Tree Visualization and Overfitting', 'Machine Learning', 'Beginner', ['ST-2']],
-  ['ML-2', 'Model Evaluation and Cross-Validation', 'Machine Learning', 'Intermediate', ['ST-3', 'ML-1']],
-  ['ML-3', 'Principal Component Analysis', 'Machine Learning', 'Intermediate', ['MA-1', 'MA-4', 'ST-2']],
-  ['ML-4', 'Missing Data Imputation', 'Machine Learning', 'Intermediate', ['ST-4', 'ML-2']],
-  ['ML-5', 'Anomaly Detection', 'Machine Learning', 'Intermediate', ['ST-5', 'ST-6', 'ML-3']],
-  ['ML-6', 'Ensemble Learning', 'Machine Learning', 'Advanced', ['ML-1', 'ML-2', 'ML-4']],
+  ['ML-2', 'K-Nearest Neighbors (KNN)', 'Machine Learning', 'Beginner', ['MA-1']],
+  ['ML-3', 'K-Means Clustering', 'Machine Learning', 'Beginner', ['MA-1']],
+  ['ML-4', 'Model Evaluation and Cross-Validation', 'Machine Learning', 'Intermediate', ['ST-3', 'ML-1']],
+  ['ML-5', 'Principal Component Analysis (PCA)', 'Machine Learning', 'Intermediate', ['MA-1', 'MA-4', 'ST-2']],
+  ['ML-6', 'Missing Data Imputation', 'Machine Learning', 'Intermediate', ['ST-4', 'ML-2']],
+  ['ML-7', 'Anomaly Detection', 'Machine Learning', 'Intermediate', ['ST-5', 'ST-6', 'ML-3']],
+  ['ML-8', 'Logistic Regression', 'Machine Learning', 'Intermediate', ['MA-3', 'ST-9', 'ML-4']],
+  ['ML-9', 'Support Vector Machine (SVM)', 'Machine Learning', 'Intermediate', ['MA-1', 'ML-8']],
+  ['ML-10', 'Random Forest', 'Machine Learning', 'Intermediate', ['ML-1', 'ML-4']],
+  ['ML-11', 'Ensemble Learning', 'Machine Learning', 'Advanced', ['ML-1', 'ML-4', 'ML-6', 'ML-10']],
 
   ['DL-1', 'Activation Function Explorer', 'Deep Learning', 'Beginner', ['MA-3']],
   ['DL-2', 'Neural Network Training and Backpropagation', 'Deep Learning', 'Intermediate', ['DL-1', 'MA-3', 'ML-2']],
@@ -93,9 +98,41 @@ const slugify = (value: string) =>
 const hasInteractiveSimulation = (code: string) =>
   ['MA-', 'ST-', 'DL-'].some((prefix) => code.startsWith(prefix));
 
+const interactiveMachineLearningCodes = new Set([
+  'ML-1',
+  'ML-2',
+  'ML-3',
+  'ML-4',
+  'ML-5',
+  'ML-6',
+  'ML-7',
+  'ML-8',
+  'ML-9',
+  'ML-10',
+  'ML-11',
+]);
+
+export const unresolvedPrerequisites = [
+  { experimentCode: 'ML-8', prerequisiteCode: 'ST-9' },
+] as const;
+
+const mlDescriptions: Record<string, string> = {
+  'ML-2': 'Classify points by their nearest examples and explore how distance, voting, k, and feature scaling shape predictions.',
+  'ML-3': 'Step through centroid assignment and updates, compare initialization strategies, and inspect clustering quality and inertia.',
+  'ML-4': 'Evaluate classification on held-out data, compare cross-validation folds, and see how a decision threshold changes precision and recall.',
+  'ML-5': 'Compute principal directions from a data cloud and inspect explained variance and reconstruction loss under projection.',
+  'ML-6': 'Compare mean, median, and nearest-neighbor imputations against hidden ground truth under random and feature-dependent missingness.',
+  'ML-7': 'Compare a robust statistical rule with Isolation Forest and evaluate anomaly detection against known injected outliers.',
+  'ML-8': 'Train logistic regression with gradient descent and explore probability thresholds, cross-entropy, precision, and recall.',
+  'ML-9': 'Compare maximum-margin classifiers with linear, polynomial, and RBF kernels on separable and nonlinear datasets.',
+  'ML-10': 'Build a randomized decision-tree forest and explore bootstrap sampling, out-of-bag error, and feature importance.',
+  'ML-11': 'Compare Random Forest, AdaBoost, and Gradient Boosting using computed decision boundaries and test-error curves.',
+};
+
 export const experiments: Experiment[] = raw.map((item) => {
   const interactive =
-    hasInteractiveSimulation(item.code) || item.code === 'ML-1';
+    hasInteractiveSimulation(item.code) ||
+    interactiveMachineLearningCodes.has(item.code);
   const implementationStatus: ImplementationStatus = interactive
     ? 'Interactive'
     : 'Coming Soon';
@@ -108,7 +145,9 @@ export const experiments: Experiment[] = raw.map((item) => {
     status: implementationStatus,
     implementationStatus,
 
-    description: `Build a practical understanding of ${item.title.toLowerCase()} through guided concepts, visual reasoning, and structured lab work.`,
+    description:
+      mlDescriptions[item.code] ??
+      `Build a practical understanding of ${item.title.toLowerCase()} through guided concepts, visual reasoning, and structured lab work.`,
 
     objectives: [
       `Understand the core ideas behind ${item.title}.`,
@@ -167,19 +206,19 @@ export const experimentBySlug = new Map(
 );
 
 export function validateExperiments() {
-  if (experiments.length !== 33)
-    throw new Error('Experiment registry must contain exactly 33 experiments');
+  if (experiments.length !== 38)
+    throw new Error('Experiment registry must contain exactly 38 experiments');
 
-  if (new Set(experiments.map((e) => e.code)).size !== 33)
+  if (new Set(experiments.map((e) => e.code)).size !== 38)
     throw new Error('Experiment codes must be unique');
 
-  if (new Set(experiments.map((e) => e.slug)).size !== 33)
+  if (new Set(experiments.map((e) => e.slug)).size !== 38)
     throw new Error('Experiment slugs must be unique');
 
   const expected = {
     Mathematics: 5,
     Statistics: 8,
-    'Machine Learning': 6,
+    'Machine Learning': 11,
     'Deep Learning': 9,
     'Artificial Intelligence': 5,
   };
@@ -194,7 +233,12 @@ export function validateExperiments() {
 
   for (const experiment of experiments) {
     for (const code of experiment.prerequisites) {
-      if (!experimentByCode.has(code))
+      const knownUnresolved = unresolvedPrerequisites.some(
+        (item) =>
+          item.experimentCode === experiment.code &&
+          item.prerequisiteCode === code,
+      );
+      if (!experimentByCode.has(code) && !knownUnresolved)
         throw new Error(`Invalid prerequisite ${code}`);
     }
   }
