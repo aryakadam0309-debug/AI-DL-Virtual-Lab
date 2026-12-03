@@ -22,6 +22,7 @@ import Dl6Sim from "./simulations/dl6";
 import Dl7Sim from "./simulations/dl7";
 import Dl8Sim from "./simulations/dl8";
 import Dl9Sim from "./simulations/dl9";
+import { Ml1Sim } from "./simulations/ml1";
 
 export const simulationRegistry: Record<string, ComponentType> = {
   ma1: Ma1Sim,
@@ -46,4 +47,5 @@ export const simulationRegistry: Record<string, ComponentType> = {
 "dl7": Dl7Sim,
 "dl8": Dl8Sim,
 "dl9": Dl9Sim,
+ml1: Ml1Sim,
 };

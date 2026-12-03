@@ -94,7 +94,8 @@ const hasInteractiveSimulation = (code: string) =>
   ['MA-', 'ST-', 'DL-'].some((prefix) => code.startsWith(prefix));
 
 export const experiments: Experiment[] = raw.map((item) => {
-  const interactive = hasInteractiveSimulation(item.code);
+  const interactive =
+    hasInteractiveSimulation(item.code) || item.code === 'ML-1';
   const implementationStatus: ImplementationStatus = interactive
     ? 'Interactive'
     : 'Coming Soon';
