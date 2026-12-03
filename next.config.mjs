@@ -1,13 +1,6 @@
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  allowedDevOrigins: ["10.10.127.132"],
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    unoptimized: true,
-  },
-}
+  allowedDevOrigins: ["10.160.34.48"],
+};
 
-export default nextConfig
+export default nextConfig;

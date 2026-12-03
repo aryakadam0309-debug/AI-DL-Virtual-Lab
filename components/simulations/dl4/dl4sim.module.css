@@ -1,0 +1,423 @@
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #3d202b;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid #e6d7d2;
+  border-radius: 16px;
+  background: #fffaf5;
+}
+
+.header h2 {
+  margin: 4px 0 8px;
+  font-size: 23px;
+  font-weight: 700;
+  color: #552236;
+}
+
+.header p {
+  margin: 0;
+  color: #806c70;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: #9a536c !important;
+  font-size: 10px !important;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.status,
+.smallTag {
+  flex-shrink: 0;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #f2e5e4;
+  color: #783b52;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #e8dcd7;
+  border-radius: 15px;
+  background: #fffaf6;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.controlGroup label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #664653;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.controlGroup label strong {
+  color: #803e58;
+}
+
+.controlGroup input[type="range"] {
+  width: 100%;
+  accent-color: #843e59;
+  cursor: pointer;
+}
+
+.controlGroup select {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #dfc9c7;
+  border-radius: 8px;
+  background: #fff;
+  color: #51283a;
+  font: inherit;
+  font-size: 12px;
+}
+
+.rangeLabels {
+  display: flex;
+  justify-content: space-between;
+  color: #9a8588;
+  font-size: 10px;
+}
+
+.actionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.primaryButton,
+.secondaryButton {
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.primaryButton {
+  background: #78364f;
+  color: #fffaf5;
+}
+
+.primaryButton:hover {
+  background: #5e263e;
+  transform: translateY(-1px);
+}
+
+.secondaryButton {
+  border-color: #e1cfca;
+  background: #fffaf6;
+  color: #71364d;
+}
+
+.secondaryButton:hover:not(:disabled) {
+  background: #f4e8e5;
+}
+
+.secondaryButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.epochInfo {
+  color: #8b7478;
+  font-size: 12px;
+}
+
+.epochInfo strong {
+  color: #74334d;
+}
+
+.progressTrack {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #efe4e0;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+  background: #944c68;
+  transition: width 0.15s linear;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e8dcd7;
+  border-radius: 15px;
+  background: #fffaf6;
+}
+
+.panelHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.panelHeading h3,
+.explanation h3 {
+  margin: 0 0 5px;
+  color: #5c293f;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.panelHeading p {
+  margin: 0;
+  color: #927d80;
+  font-size: 11px;
+}
+
+.fitChart,
+.chart {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.fitChart {
+  height: auto;
+  min-height: 180px;
+}
+
+.chart {
+  height: auto;
+  min-height: 180px;
+}
+
+.axis,
+.gridLine {
+  stroke: #e8d9d5;
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+.trainPoint {
+  fill: #8a3d59;
+  opacity: 0.8;
+}
+
+.validationPoint {
+  fill: #c48c50;
+  opacity: 0.9;
+}
+
+.modelLine {
+  fill: none;
+  stroke: #2f7770;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trainLine,
+.validationLine {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trainLine {
+  stroke: #8a3d59;
+}
+
+.validationLine {
+  stroke: #c48c50;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  color: #826d71;
+  font-size: 10px;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.trainDot {
+  background: #8a3d59;
+}
+
+.validationDot {
+  background: #c48c50;
+}
+
+.modelDot {
+  background: #2f7770;
+}
+
+.emptyChart {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  color: #9a8588;
+  font-size: 12px;
+  text-align: center;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  border: 1px solid #e8dcd7;
+  border-radius: 12px;
+  background: #fffaf6;
+}
+
+.metricCard span {
+  color: #907a7e;
+  font-size: 11px;
+}
+
+.metricCard strong {
+  color: #73354e;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.explanation {
+  padding: 20px;
+  border: 1px solid #e8dcd7;
+  border-radius: 15px;
+  background: #fffaf6;
+}
+
+.explanation h3 {
+  margin-bottom: 16px;
+}
+
+.explanationGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.explanationGrid article {
+  padding-left: 13px;
+  border-left: 3px solid #c28a94;
+}
+
+.explanationGrid h4 {
+  margin: 0 0 7px;
+  color: #71364d;
+  font-size: 12px;
+}
+
+.explanationGrid p {
+  margin: 0;
+  color: #826f72;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.note {
+  margin: 0;
+  color: #9a8588;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .mainGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .actionBar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .explanationGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metricCard {
+    padding: 12px;
+  }
+
+  .metricCard strong {
+    font-size: 17px;
+  }
+}

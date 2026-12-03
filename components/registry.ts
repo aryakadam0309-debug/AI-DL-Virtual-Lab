@@ -13,7 +13,12 @@ import { St5Sim } from "./simulations/st5";
 import St6Sim from "./simulations/st6";
 import St7Sim from "./simulations/st7/st7sim";
 import St8Sim from "./simulations/st8/st8sim";
-
+import Dl1Sim from "./simulations/dl1";
+import Dl2Sim from "./simulations/dl2";
+import Dl3Sim from "./simulations/dl3";
+import Dl4Sim from "./simulations/dl4";
+import Dl5Sim from "./simulations/dl5";
+import Dl6Sim from "./simulations/dl6";
 export const simulationRegistry: Record<string, ComponentType> = {
   ma1: Ma1Sim,
   ma2: Ma2Sim,
@@ -28,4 +33,10 @@ export const simulationRegistry: Record<string, ComponentType> = {
   st6: St6Sim,
   st7: St7Sim,
   st8: St8Sim,
+  dl1: Dl1Sim,
+  dl2: Dl2Sim,
+"dl3": Dl3Sim,
+"dl4": Dl4Sim,
+"dl5": Dl5Sim,
+"dl6": Dl6Sim,
 };
