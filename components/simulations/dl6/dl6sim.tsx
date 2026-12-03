@@ -28,12 +28,11 @@ type Prediction = {
 
 const MODEL_URL = "/models/dl6/dl6_mobilenetv2_fp16.tflite";
 const LABELS_URL = "/data/dl6/dl6_imagenet_labels.json";
-
 const SAMPLE_IMAGES = Array.from(
   { length: 20 },
-  (_, index) => `/data/dl6_samples/${String(index + 1).padStart(2, "0")}.jpg`,
+  (_, index) =>
+    `/data/dl6/dl6_samples/${String(index + 1).padStart(2, "0")}.jpg`,
 );
-
 function collectTensors(value: unknown): TensorLike[] {
   if (!value) return [];
 
