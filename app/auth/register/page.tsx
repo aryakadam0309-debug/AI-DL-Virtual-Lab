@@ -3,20 +3,51 @@
 import Link from 'next/link'
 import { FormEvent, useState } from 'react'
 import { ArrowLeft, Eye, EyeOff, UserRound } from 'lucide-react'
+import { createClient } from '@/lib/supabase/client'
 
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    if (form.get('password') !== form.get('confirmPassword')) {
-      setError('Passwords do not match.')
-      return
-    }
-    setError('Authentication is not connected yet. Connect a provider before creating an account.')
+  
+async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  setError("");
+
+  const form = new FormData(event.currentTarget);
+
+  const name = String(form.get("name") || "").trim();
+  const email = String(form.get("email") || "").trim();
+  const password = String(form.get("password") || "");
+  const confirmPassword = String(form.get("confirmPassword") || "");
+
+  if (password !== confirmPassword) {
+    setError("Passwords do not match.");
+    return;
   }
+
+  const supabase = createClient();
+
+  const { error: signUpError } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {
+        full_name: name,
+      },
+    },
+  });
+
+  if (signUpError) {
+    setError(signUpError.message);
+    return;
+  }
+
+  setError(
+    "Registration successful! Check your email to confirm your account."
+  );
+}
+
 
   return <main className="auth-page"><div className="auth-shell"><Link href="/" className="auth-back"><ArrowLeft aria-hidden="true" /> Back to lab</Link><section className="auth-card"><div className="auth-mark"><UserRound aria-hidden="true" /></div><p className="auth-kicker">SPIT · AI-DL VIRTUAL LAB</p><h1>Create your account</h1><p className="auth-copy">Set up a learner profile to save experiments and track progress.</p>{error && <p className="auth-message auth-error" role="alert">{error}</p>}<form onSubmit={handleSubmit} className="auth-form"><label>Name<input name="name" autoComplete="name" required placeholder="Your name" /></label><label>Email<input name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></label><label>Password<span className="auth-password"><input name="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required minLength={8} placeholder="At least 8 characters" /><button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}</button></span></label><label>Confirm password<input name="confirmPassword" type="password" autoComplete="new-password" required minLength={8} placeholder="Repeat your password" /></label><button className="auth-submit" type="submit">Create Account</button></form><p className="auth-switch">Already have an account? <Link href="/auth/sign-in">Sign In</Link></p><p className="auth-note">Registration is not submitted until a real authentication provider is connected. No account data is stored by this UI.</p></section></div><style>{styles}</style></main>
 }
