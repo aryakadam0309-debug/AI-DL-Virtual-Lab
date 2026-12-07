@@ -33,6 +33,10 @@ import { Ml8Sim } from "./simulations/ml8";
 import { Ml9Sim } from "./simulations/ml9";
 import { Ml10Sim } from "./simulations/ml10";
 import { Ml11Sim } from "./simulations/ml11";
+import { Csp } from "./simulations/ai/stage5/experiments/Csp";
+import { Fuzzy } from "./simulations/ai/stage5/experiments/Fuzzy";
+import { Genetic } from "./simulations/ai/stage5/experiments/Genetic";
+import { Pose } from "./simulations/ai/stage5/experiments/Pose";
 
 export const simulationRegistry: Record<string, ComponentType> = {
   ma1: Ma1Sim,
@@ -68,4 +72,8 @@ ml8: Ml8Sim,
 ml9: Ml9Sim,
 ml10: Ml10Sim,
 ml11: Ml11Sim,
+ai2: Csp,
+ai3: Fuzzy,
+ai4: Genetic,
+ai7: Pose,
 };

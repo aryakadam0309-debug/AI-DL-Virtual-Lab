@@ -1,6 +1,8 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import '../components/simulations/ai/stage5/stage5.css'
+import '../components/simulations/ai/stage5/experiments/pose.css'
 
 export const metadata: Metadata = {
   title: 'AI-DL Virtual Lab | SPIT Mumbai',

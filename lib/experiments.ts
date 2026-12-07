@@ -77,6 +77,7 @@ const raw = ([
   ['AI-3', 'Fuzzy Logic Simulator', 'Artificial Intelligence', 'Intermediate', ['ST-1']],
   ['AI-4', 'Genetic Algorithm and Traveling Salesperson Problem', 'Artificial Intelligence', 'Intermediate', ['MA-5', 'ST-1', 'AI-2']],
   ['AI-5', 'Reinforcement Learning: Q-learning Gridworld', 'Artificial Intelligence', 'Advanced', ['ST-5', 'MA-3', 'DL-2']],
+  ['AI-7', 'Pose Estimation with PoseNet', 'Artificial Intelligence', 'Intermediate', []],
 ] as [string, string, Domain, Level, string[]][]).map(
   ([code, title, domain, level, prerequisites]) => ({
     code,
@@ -112,6 +113,8 @@ const interactiveMachineLearningCodes = new Set([
   'ML-11',
 ]);
 
+const interactiveArtificialIntelligenceCodes = new Set(['AI-2', 'AI-3', 'AI-4', 'AI-7']);
+
 export const unresolvedPrerequisites = [
   { experimentCode: 'ML-8', prerequisiteCode: 'ST-9' },
 ] as const;
@@ -132,7 +135,8 @@ const mlDescriptions: Record<string, string> = {
 export const experiments: Experiment[] = raw.map((item) => {
   const interactive =
     hasInteractiveSimulation(item.code) ||
-    interactiveMachineLearningCodes.has(item.code);
+    interactiveMachineLearningCodes.has(item.code) ||
+    interactiveArtificialIntelligenceCodes.has(item.code);
   const implementationStatus: ImplementationStatus = interactive
     ? 'Interactive'
     : 'Coming Soon';
@@ -206,13 +210,13 @@ export const experimentBySlug = new Map(
 );
 
 export function validateExperiments() {
-  if (experiments.length !== 38)
-    throw new Error('Experiment registry must contain exactly 38 experiments');
+  if (experiments.length !== 39)
+    throw new Error('Experiment registry must contain exactly 39 experiments');
 
-  if (new Set(experiments.map((e) => e.code)).size !== 38)
+  if (new Set(experiments.map((e) => e.code)).size !== 39)
     throw new Error('Experiment codes must be unique');
 
-  if (new Set(experiments.map((e) => e.slug)).size !== 38)
+  if (new Set(experiments.map((e) => e.slug)).size !== 39)
     throw new Error('Experiment slugs must be unique');
 
   const expected = {
@@ -220,7 +224,7 @@ export function validateExperiments() {
     Statistics: 8,
     'Machine Learning': 11,
     'Deep Learning': 9,
-    'Artificial Intelligence': 5,
+    'Artificial Intelligence': 6,
   };
 
   for (const domain of domains) {
