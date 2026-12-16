@@ -1,0 +1,261 @@
+.container {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 24px;
+  padding: 20px;
+  min-height: 600px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.visualization {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section {
+  background: white;
+  border: 1px solid #e5ded5;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.section h3 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #800000;
+}
+
+.activationButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button,
+.activeButton {
+  padding: 10px 16px;
+  border: 1px solid #800000;
+  border-radius: 8px;
+  background: white;
+  color: #800000;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.button:hover {
+  background: #f7f3ed;
+}
+
+.activeButton {
+  background: #800000;
+  color: white;
+}
+
+.functionInfo {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.formula {
+  background: #faf7f2;
+  padding: 12px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  margin: 8px 0 16px 0;
+  overflow-x: auto;
+}
+
+.description {
+  color: #667085;
+  margin: 8px 0 16px 0;
+}
+
+.slider {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.output {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  background: #faf7f2;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.output strong {
+  color: #800000;
+  font-size: 18px;
+}
+
+.plot {
+  display: block;
+  margin: 0 auto;
+  background: #faf7f2;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+}
+
+.networkSvg {
+  display: block;
+  margin: 20px auto;
+  background: #faf7f2;
+  border-radius: 8px;
+  border: 1px solid #e5ded5;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+}
+
+.animationControls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #e5e5e5;
+}
+
+.button:disabled:hover {
+  background: #e5e5e5;
+}
+
+.caption {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #666;
+}
+
+.grid line {
+  stroke: #e5ded5;
+  stroke-width: 1;
+}
+
+.properties table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.properties td {
+  padding: 10px;
+  border-bottom: 1px solid #e5ded5;
+}
+
+.properties td:first-child {
+  width: 180px;
+}
+
+.observations {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.observations ul {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+.observations li {
+  margin: 8px 0;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.checkboxLabel {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.checkboxLabel input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+}
+
+.comparisonButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.comparisonOutputs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comparisonOutputs h4 {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.comparisonRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.comparisonRow span:first-child {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.comparisonRow span:nth-child(2) {
+  min-width: 120px;
+  color: #667085;
+}
+
+.comparisonRow strong {
+  color: #800000;
+  font-size: 16px;
+}
+
+.info {
+  margin-top: 12px;
+  padding: 12px;
+  background: #e8f4f8;
+  border-left: 3px solid #0066cc;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #333;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}

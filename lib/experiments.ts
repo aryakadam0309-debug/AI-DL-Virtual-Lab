@@ -5,6 +5,7 @@ export const domains = [
   'Machine Learning',
   'Deep Learning',
   'Artificial Intelligence',
+  'Soft Computing',
 ] as const;
 
 export type Domain = (typeof domains)[number];
@@ -76,8 +77,16 @@ const raw = ([
   ['AI-2', 'Constraint Satisfaction Problems', 'Artificial Intelligence', 'Intermediate', ['AI-1']],
   ['AI-3', 'Fuzzy Logic Simulator', 'Artificial Intelligence', 'Intermediate', ['ST-1']],
   ['AI-4', 'Genetic Algorithm and Traveling Salesperson Problem', 'Artificial Intelligence', 'Intermediate', ['MA-5', 'ST-1', 'AI-2']],
-  ['AI-5', 'Reinforcement Learning: Q-learning Gridworld', 'Artificial Intelligence', 'Advanced', ['ST-5', 'MA-3', 'DL-2']],
+   ['AI-5', 'Reinforcement Learning: Q-learning Gridworld', 'Artificial Intelligence', 'Advanced', ['ST-5', 'MA-3', 'DL-2']],
+  ['AI-6', 'Optical Character Recognition (OCR)', 'Artificial Intelligence', 'Advanced', ['DL-7']],
   ['AI-7', 'Pose Estimation with PoseNet', 'Artificial Intelligence', 'Intermediate', []],
+
+  ['SC-1', 'MP-Neuron and Logic Gates Building', 'Soft Computing', 'Beginner', []],
+  ['SC-2', 'Activation Function Explorer', 'Soft Computing', 'Beginner', ['MA-3']],
+  ['SC-3', 'Neural Network Training: Perceptron vs ADALINE', 'Soft Computing', 'Intermediate', ['SC-1', 'SC-2']],
+  ['SC-4', 'Supervised Learning: Backpropagation and RBF', 'Soft Computing', 'Intermediate', ['MA-3', 'MA-6', 'ML-4']],
+  ['SC-5', 'Unsupervised Learning: Self-Organizing Map (SOM)', 'Soft Computing', 'Intermediate', ['SC-3', 'SC-4']],
+  ['SC-6', 'Associative Memory Network: DHN and BAM', 'Soft Computing', 'Intermediate', ['SC-1', 'SC-3']],
 ] as [string, string, Domain, Level, string[]][]).map(
   ([code, title, domain, level, prerequisites]) => ({
     code,
@@ -115,8 +124,11 @@ const interactiveMachineLearningCodes = new Set([
 
 const interactiveArtificialIntelligenceCodes = new Set(['AI-2', 'AI-3', 'AI-4', 'AI-7']);
 
+const interactiveSoftComputingCodes = new Set(['SC-1', 'SC-2', 'SC-3', 'SC-4', 'SC-5', 'SC-6']);
+
 export const unresolvedPrerequisites = [
   { experimentCode: 'ML-8', prerequisiteCode: 'ST-9' },
+  { experimentCode: 'SC-4', prerequisiteCode: 'MA-6' },
 ] as const;
 
 const mlDescriptions: Record<string, string> = {
@@ -136,7 +148,8 @@ export const experiments: Experiment[] = raw.map((item) => {
   const interactive =
     hasInteractiveSimulation(item.code) ||
     interactiveMachineLearningCodes.has(item.code) ||
-    interactiveArtificialIntelligenceCodes.has(item.code);
+    interactiveArtificialIntelligenceCodes.has(item.code) ||
+    interactiveSoftComputingCodes.has(item.code);
   const implementationStatus: ImplementationStatus = interactive
     ? 'Interactive'
     : 'Coming Soon';
@@ -210,21 +223,21 @@ export const experimentBySlug = new Map(
 );
 
 export function validateExperiments() {
-  if (experiments.length !== 39)
-    throw new Error('Experiment registry must contain exactly 39 experiments');
+ if (experiments.length !== 46)
+  throw new Error('Experiment registry must contain exactly 46 experiments');
 
-  if (new Set(experiments.map((e) => e.code)).size !== 39)
-    throw new Error('Experiment codes must be unique');
+if (new Set(experiments.map((e) => e.code)).size !== 46)
+  throw new Error('Experiment codes must be unique');
 
-  if (new Set(experiments.map((e) => e.slug)).size !== 39)
-    throw new Error('Experiment slugs must be unique');
-
+if (new Set(experiments.map((e) => e.slug)).size !== 46)
+  throw new Error('Experiment slugs must be unique');
   const expected = {
     Mathematics: 5,
     Statistics: 8,
     'Machine Learning': 11,
     'Deep Learning': 9,
-    'Artificial Intelligence': 6,
+    'Artificial Intelligence': 7,
+    'Soft Computing': 6,
   };
 
   for (const domain of domains) {
@@ -267,6 +280,7 @@ export const domainDescriptions: Record<Domain, string> = {
   'Machine Learning': 'Models, evaluation, representation, and robust predictions.',
   'Deep Learning': 'Neural networks, optimization, regularization, and vision.',
   'Artificial Intelligence': 'Search, reasoning, fuzzy systems, evolution, and agents.',
+  'Soft Computing': 'Neural computation, activation functions, learning networks, and associative memory.',
 };
 
 export const domainShortCodes: Record<Domain, string> = {
@@ -275,6 +289,7 @@ export const domainShortCodes: Record<Domain, string> = {
   'Machine Learning': 'ML',
   'Deep Learning': 'DL',
   'Artificial Intelligence': 'AI',
+  'Soft Computing': 'SC',
 };
 
 export function getExperiment(slug?: string) {

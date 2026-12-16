@@ -1,0 +1,127 @@
+.container { display: grid; grid-template-columns: 400px 1fr; gap: 24px; padding: 20px; min-height: 600px; }
+.controls, .visualization { display: flex; flex-direction: column; gap: 20px; }
+.section { background: white; border: 1px solid #e5ded5; border-radius: 12px; padding: 20px; }
+.section h3 { margin: 0 0 16px 0; font-size: 18px; font-weight: 600; color: #800000; }
+.algorithmButtons, .buttonGroup { display: flex; flex-wrap: wrap; gap: 8px; }
+.button, .activeButton { padding: 10px 16px; border: 1px solid #800000; border-radius: 8px; background: white; color: #800000; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+.button:hover:not(:disabled) { background: #f7f3ed; }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+.activeButton { background: #800000; color: white; }
+.slider { width: 100%; margin-top: 8px; }
+.status, .weights { font-size: 14px; line-height: 1.8; }
+.weights { margin-top: 8px; padding: 8px; background: #faf7f2; border-radius: 4px; font-family: monospace; }
+.comparison table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.comparison th, .comparison td { padding: 8px; border: 1px solid #e5ded5; text-align: left; }
+.comparison th { background: #800000; color: white; font-weight: 600; }
+.plot { display: block; margin: 0 auto; background: #faf7f2; border-radius: 8px; }
+.grid line { stroke: #e5ded5; }
+.historyContainer { max-height: 300px; overflow-y: auto; }
+.history { display: flex; flex-direction: column; gap: 6px; }
+.historyItem {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: #faf7f2;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.emptyMessage {
+  text-align: center;
+  color: #667085;
+  padding: 20px;
+}
+
+.observations {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.observations ul {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+.observations li {
+  margin: 6px 0;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 1024px) { .container { grid-template-columns: 1fr; } }
+
+.networkSvg {
+  display: block;
+  margin: 20px auto;
+  background: #faf7f2;
+  border-radius: 8px;
+  border: 1px solid #e5ded5;
+  width: 100%;
+  max-width: 750px;
+  height: auto;
+}
+
+.animationControls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.comparisonTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.comparisonTable th,
+.comparisonTable td {
+  padding: 10px;
+  border: 1px solid #e5ded5;
+  text-align: left;
+}
+
+.comparisonTable th {
+  background: #800000;
+  color: white;
+  font-weight: 600;
+}
+
+.info {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.info ul {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+.info li {
+  margin: 6px 0;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.plot {
+  display: block;
+  margin: 0 auto;
+  background: #faf7f2;
+  border-radius: 8px;
+  border: 1px solid #e5ded5;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}

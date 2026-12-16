@@ -78,7 +78,9 @@ async function execute(graph: GraphModel, source: HTMLCanvasElement | ImageData,
     if (input.dtype !== contract.input.dtype || !sameShape(input.shape, contract.input.shape)) {
       throw new Error('Unexpected PoseNet input tensor signature.')
     }
-    const predicted = graph.execute({ [contract.input.name]: input }, roles.map(role => contract.outputs[role].name))
+    const inputMap = { [contract.input.name]: input }
+    // @ts-expect-error - TensorFlow.js type compatibility issue with NamedTensorMap
+    const predicted = graph.execute(inputMap, roles.map(role => contract.outputs[role].name))
     outputs = Array.isArray(predicted) ? predicted : [predicted]
     if (outputs.length !== roles.length) throw new Error('Unexpected number of PoseNet output tensors.')
     const records = await Promise.allSettled(outputs.map(async (tensor, i): Promise<OutputTensor> => {

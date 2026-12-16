@@ -37,6 +37,12 @@ import { Csp } from "./simulations/ai/stage5/experiments/Csp";
 import { Fuzzy } from "./simulations/ai/stage5/experiments/Fuzzy";
 import { Genetic } from "./simulations/ai/stage5/experiments/Genetic";
 import { Pose } from "./simulations/ai/stage5/experiments/Pose";
+import { Sc1Sim } from "./simulations/sc1";
+import { Sc2Sim } from "./simulations/sc2";
+import { Sc3Sim } from "./simulations/sc3";
+import { Sc4Sim } from "./simulations/sc4";
+import { Sc5Sim } from "./simulations/sc5";
+import { Sc6Sim } from "./simulations/sc6";
 
 export const simulationRegistry: Record<string, ComponentType> = {
   ma1: Ma1Sim,
@@ -76,4 +82,10 @@ ai2: Csp,
 ai3: Fuzzy,
 ai4: Genetic,
 ai7: Pose,
+sc1: Sc1Sim,
+sc2: Sc2Sim,
+sc3: Sc3Sim,
+sc4: Sc4Sim,
+sc5: Sc5Sim,
+sc6: Sc6Sim,
 };
