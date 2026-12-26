@@ -141,23 +141,21 @@ VALUES
   ('Riya Dichwalkar', 'past', 'content_development', true, 20)
 ON CONFLICT DO NOTHING;
 
--- Create placeholder entries for 3 current members in each team (9 total)
--- Admin can edit these with actual names and information
+-- Create the current team entries
 INSERT INTO public.team_members
-  (full_name, membership_status, team_category, role, is_published, display_order)
+  (full_name, membership_status, team_category, is_published, display_order)
 VALUES
-  -- Development Team
-  ('Development Member 1', 'current', 'development', 'Full Stack Developer', false, 101),
-  ('Development Member 2', 'current', 'development', 'Frontend Developer', false, 102),
-  ('Development Member 3', 'current', 'development', 'Backend Developer', false, 103),
-  -- ML Team
-  ('ML Member 1', 'current', 'ml', 'ML Engineer', false, 201),
-  ('ML Member 2', 'current', 'ml', 'Data Scientist', false, 202),
-  ('ML Member 3', 'current', 'ml', 'ML Researcher', false, 203),
-  -- Content Development Team
-  ('Content Member 1', 'current', 'content_development', 'Technical Writer', false, 301),
-  ('Content Member 2', 'current', 'content_development', 'Content Developer', false, 302),
-  ('Content Member 3', 'current', 'content_development', 'Educational Designer', false, 303)
+  ('Arya Kadam', 'current', 'development', true, 101),
+  ('Advait Parab', 'current', 'development', true, 102),
+  ('Divya Shelke', 'current', 'development', true, 103),
+  ('Vaishnavi Gaikwad', 'current', 'development', true, 104),
+  ('Nupur Rasalkar', 'current', 'development', true, 105),
+  ('Shreya Gurav', 'current', 'development', true, 106),
+  ('Snehal Pawar', 'current', 'development', true, 107),
+  ('Miwa Dharod', 'current', 'development', true, 108),
+  ('Sanjana Pillai', 'current', 'development', true, 109),
+  ('Anirudh Saraf', 'current', 'development', true, 110),
+  ('Avnish Kirnali', 'current', 'development', true, 111)
 ON CONFLICT DO NOTHING;
 
 -- Create placeholder faculty entry for Sir with complete details

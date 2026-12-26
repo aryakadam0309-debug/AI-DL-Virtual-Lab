@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ExternalLink, Mail } from 'lucide-react'
 import { Header } from '@/components/lab-app'
-import { getPublishedFaculty, getPublishedTeamMembers, getInitials, teamCategoryLabels } from '@/lib/team'
+import { getPublishedFaculty, getPublishedTeamMembers, getInitials } from '@/lib/team'
 
 export const metadata = {
   title: 'Our Team | AI-DL Virtual Lab',
@@ -9,6 +9,20 @@ export const metadata = {
 }
 
 export const dynamic = 'force-dynamic'
+
+const currentTeamNames = [
+  'Arya Kadam',
+  'Advait Parab',
+  'Divya Shelke',
+  'Vaishnavi Gaikwad',
+  'Nupur Rasalkar',
+  'Shreya Gurav',
+  'Snehal Pawar',
+  'Miwa Dharod',
+  'Sanjana Pillai',
+  'Anirudh Saraf',
+  'Avnish Kirnali',
+]
 
 function FacultyCard({ faculty }: { faculty: any }) {
   return (
@@ -144,13 +158,11 @@ function MemberCard({ member }: { member: any }) {
 
 export default async function TeamPage() {
   const faculty = await getPublishedFaculty()
-  const currentMembers = await getPublishedTeamMembers('current')
   const pastMembers = await getPublishedTeamMembers('past')
-
-  // Group current members by team category
-  const devTeam = currentMembers.filter(m => m.team_category === 'development')
-  const mlTeam = currentMembers.filter(m => m.team_category === 'ml')
-  const contentTeam = currentMembers.filter(m => m.team_category === 'content_development')
+  const currentMembers = currentTeamNames.map((fullName, index) => ({
+    id: `current-team-${index + 1}`,
+    full_name: fullName,
+  }))
 
   return (
     <>
@@ -170,56 +182,17 @@ export default async function TeamPage() {
         )}
 
         {/* Current Team Section */}
-        {currentMembers.length > 0 && (
-          <section className="section-block">
-            <div className="mb-8">
-              <p className="eyebrow">CURRENT TEAM</p>
-              <h2>Active Contributors</h2>
-            </div>
-
-            {/* Development Team */}
-            {devTeam.length > 0 && (
-              <div className="mb-12">
-                <h3 className="mb-5 text-xl font-semibold text-[#1f2937]">
-                  {teamCategoryLabels.development}
-                </h3>
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {devTeam.map((member) => (
-                    <MemberCard key={member.id} member={member} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* ML Team */}
-            {mlTeam.length > 0 && (
-              <div className="mb-12">
-                <h3 className="mb-5 text-xl font-semibold text-[#1f2937]">
-                  {teamCategoryLabels.ml}
-                </h3>
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {mlTeam.map((member) => (
-                    <MemberCard key={member.id} member={member} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Content Development Team */}
-            {contentTeam.length > 0 && (
-              <div className="mb-12">
-                <h3 className="mb-5 text-xl font-semibold text-[#1f2937]">
-                  {teamCategoryLabels.content_development}
-                </h3>
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {contentTeam.map((member) => (
-                    <MemberCard key={member.id} member={member} />
-                  ))}
-                </div>
-              </div>
-            )}
-          </section>
-        )}
+        <section className="section-block">
+          <div className="mb-8">
+            <p className="eyebrow">CURRENT TEAM (2026-2027)</p>
+            <h2>Active Contributors</h2>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {currentMembers.map((member) => (
+              <MemberCard key={member.id} member={member} />
+            ))}
+          </div>
+        </section>
 
         {/* Past Team Section */}
         {pastMembers.length > 0 && (

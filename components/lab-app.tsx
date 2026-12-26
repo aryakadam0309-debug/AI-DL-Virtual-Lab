@@ -192,8 +192,7 @@ function Home() {
           </div>
           <div className="mt-10 flex items-center gap-6 text-sm text-slate-500">
             <span><strong className="block text-xl text-[#1f2937]">46</strong>Experiments</span>
-            <span><strong className="block text-xl text-[#1f2937]">5</strong>Domains</span>
-            <span><strong className="block text-xl text-[#1f2937]">₹0</strong>Always free</span>
+            <span><strong className="block text-xl text-[#1f2937]">6</strong>Domains</span>
           </div>
         </div>
         <HomeSimulation />
