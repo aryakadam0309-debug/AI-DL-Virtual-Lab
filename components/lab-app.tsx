@@ -28,8 +28,8 @@ function ExperimentCard({ item }: { item: Experiment }) { return <Link href={`/e
 function Catalog({ title = 'Experiment catalog', domainFilter }: { title?: string; domainFilter?: Domain }) { const [query, setQuery] = useState(''); const [domain, setDomain] = useState(domainFilter ?? 'All'); const [level, setLevel] = useState('All'); const [status, setStatus] = useState('All'); const filtered = useMemo(() => experiments.filter((item) => (!query || `${item.code} ${item.title}`.toLowerCase().includes(query.toLowerCase())) && (domain === 'All' || item.domain === domain) && (level === 'All' || item.level === level) && (status === 'All' || item.implementationStatus === status)), [query, domain, level, status]); return <section className="mx-auto max-w-7xl px-5 py-14 lg:px-8"><p className="text-xs font-bold uppercase tracking-[.16em] text-[#800000]">AI-DL Virtual Lab · {experiments.length} total</p><h1 className="mt-2 font-serif text-4xl font-semibold text-[#1f2937]">{title}</h1><p className="mt-3 max-w-2xl text-slate-600">Browse structured AI and deep-learning experiments. Status reflects what is genuinely available in this lab.</p><div className="mt-8 grid gap-3 rounded-xl border border-stone-200 bg-white p-4 md:grid-cols-[1.5fr_repeat(3,1fr)]"><label className="flex items-center gap-2 rounded-lg border border-stone-200 px-3"><Search className="size-4 text-slate-400" /><span className="sr-only">Search experiments</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search code or title" className="w-full bg-transparent py-2 text-sm outline-none" /></label><SelectField label="Domain" value={domain} onChange={setDomain} options={['All', ...domains]} /><SelectField label="Level" value={level} onChange={setLevel} options={['All', 'Beginner', 'Intermediate', 'Advanced']} /><SelectField label="Status" value={status} onChange={setStatus} options={['All', 'Interactive', 'Available', 'Coming Soon']} /></div><p className="mt-5 text-sm text-slate-500">Showing {filtered.length} of {experiments.length} experiments</p><div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((item) => <ExperimentCard key={item.code} item={item} />)}</div></section> }
 
 function HomeSimulation() {
-  const [inputs, setInputs] = useState([0.7, 0.3])
   const [inputCount, setInputCount] = useState(2)
+  const [inputs, setInputs] = useState([0.7, 0.3])
   const [hiddenLayers, setHiddenLayers] = useState(1)
   const [hiddenNeurons, setHiddenNeurons] = useState(3)
   const [outputCount, setOutputCount] = useState(1)
@@ -37,37 +37,135 @@ function HomeSimulation() {
   const [ran, setRan] = useState(false)
   const [stage, setStage] = useState(0)
   const [showCalculations, setShowCalculations] = useState(false)
-  const activationValue = (value: number) => activation === 'ReLU' ? Math.max(0, value) : activation === 'Tanh' ? Math.tanh(value) : activation === 'Linear' ? value : 1 / (1 + Math.exp(-value))
+
   const layerSizes = [inputCount, ...Array(hiddenLayers).fill(hiddenNeurons), outputCount]
-  const layerPositions = layerSizes.map((size, layerIndex) => ({ x: 58 + layerIndex * (350 / Math.max(1, layerSizes.length - 1)), ys: Array.from({ length: size }, (_, index) => 46 + (index + 1) * (104 / (size + 1))) }))
-  const values = Array.from({ length: outputCount }, (_, index) => Number(activationValue((inputs[0] ?? 0.7) * (0.8 - index * 0.12) + (inputs[1] ?? 0.3) * (-0.4 + index * 0.1) + hiddenLayers * 0.08).toFixed(2)))
+
+  // Simple fixed demonstration parameters: every connection weight is 1.0
+  // and every hidden/output neuron bias is 0.0.
+  const weights = layerSizes.slice(1).map((neurons, layerIndex) =>
+    Array.from({ length: neurons }, () => Array(layerSizes[layerIndex]).fill(1.0))
+  )
+  const biases = layerSizes.slice(1).map((neurons) => Array(neurons).fill(0.0))
+
+  const activate = (value: number) => {
+    if (activation === 'ReLU') return Math.max(0, value)
+    if (activation === 'Leaky ReLU') return value >= 0 ? value : value * 0.01
+    if (activation === 'Tanh') return Math.tanh(value)
+    if (activation === 'Linear') return value
+    if (activation === 'Binary Step') return value >= 0 ? 1 : 0
+    if (activation === 'Bipolar Step') return value >= 0 ? 1 : -1
+    return 1 / (1 + Math.exp(-Math.max(-60, Math.min(60, value))))
+  }
+
+  const forwardPass = useMemo(() => {
+    const layerOutputs: number[][] = [inputs.slice(0, inputCount)]
+    const connectionLabels: string[] = []
+    const biasLabels: string[] = []
+
+    for (let layer = 0; layer < layerSizes.length - 1; layer++) {
+      const previous = layerOutputs[layer]
+      const zValues = Array.from({ length: layerSizes[layer + 1] }, (_, neuron) => {
+        const sum = previous.reduce(
+          (total, input, inputIndex) => total + input * weights[layer][neuron][inputIndex],
+          biases[layer][neuron]
+        )
+        return sum
+      })
+
+      const outputs = activation === 'Softmax'
+        ? (() => {
+            const max = Math.max(...zValues)
+            const exps = zValues.map((value) => Math.exp(value - max))
+            const total = exps.reduce((sum, value) => sum + value, 0)
+            return exps.map((value) => value / total)
+          })()
+        : zValues.map(activate)
+
+      layerOutputs.push(outputs)
+
+      zValues.forEach((_, neuron) => {
+        const targetPrefix = layer === layerSizes.length - 2
+          ? 'y'
+          : `h${layer + 1}.`
+        const target = `${targetPrefix}${neuron + 1}`
+        previous.forEach((__, inputIndex) => {
+          const source = layer === 0 ? `x${inputIndex + 1}` : `h${layer}.${inputIndex + 1}`
+          connectionLabels.push(`${source}→${target}: ${weights[layer][neuron][inputIndex].toFixed(1)}`)
+        })
+        biasLabels.push(`${target}: ${biases[layer][neuron].toFixed(1)}`)
+      })
+    }
+
+    return { layerOutputs, connectionLabels, biasLabels }
+  }, [inputs, inputCount, hiddenLayers, hiddenNeurons, outputCount, activation])
+
+  const values = forwardPass.layerOutputs[forwardPass.layerOutputs.length - 1]
+
   useEffect(() => {
     if (!ran || stage >= layerSizes.length - 1) return
-    const timer = window.setTimeout(() => setStage((current) => Math.min(current + 1, layerSizes.length - 1)), 650)
+    const timer = window.setTimeout(
+      () => setStage((current) => Math.min(current + 1, layerSizes.length - 1)),
+      650
+    )
     return () => window.clearTimeout(timer)
   }, [ran, stage, layerSizes.length])
+
   const run = () => { setRan(true); setStage(0) }
   const step = () => { setRan(true); setStage((current) => Math.min(current + 1, layerSizes.length - 1)) }
-  const reset = () => { setInputs([0.7, 0.3]); setRan(false); setStage(0) }
-  const setArchitecture = (setter: (value: number) => void, value: string) => { setter(Number(value)); setRan(false); setStage(0) }
+  const reset = () => {
+    setInputs(Array.from({ length: inputCount }, (_, index) => index === 0 ? 0.7 : 0.3))
+    setRan(false)
+    setStage(0)
+  }
+  const setArchitecture = (setter: (value: number) => void, value: string) => {
+    const nextValue = Number(value)
+    setter(nextValue)
+    if (setter === setInputCount) {
+      setInputs(Array.from({ length: nextValue }, (_, index) => inputs[index] ?? (index === 0 ? 0.7 : 0.3)))
+    }
+    setRan(false)
+    setStage(0)
+  }
+
   const architectureControls: { label: string; value: number; onChange: (value: string) => void; options: string[] }[] = [
     { label: 'Input neurons', value: inputCount, onChange: (value) => setArchitecture(setInputCount, value), options: ['1', '2', '3', '4'] },
     { label: 'Hidden layers', value: hiddenLayers, onChange: (value) => setArchitecture(setHiddenLayers, value), options: ['0', '1', '2', '3'] },
     { label: 'Neurons / layer', value: hiddenNeurons, onChange: (value) => setArchitecture(setHiddenNeurons, value), options: ['1', '2', '3', '4', '5', '6'] },
     { label: 'Output neurons', value: outputCount, onChange: (value) => setArchitecture(setOutputCount, value), options: ['1', '2', '3', '4'] },
   ]
+
+  const layerPositions = layerSizes.map((size, layerIndex) => ({
+    x: 58 + layerIndex * (350 / Math.max(1, layerSizes.length - 1)),
+    ys: Array.from({ length: size }, (_, index) => 46 + (index + 1) * (104 / (size + 1))),
+  }))
   const neuronFill = (layer: number) => ran && stage >= layer ? '#b85c4e' : '#f2dfd7'
+
   return <div className="rounded-2xl border border-[#eadbd4] bg-white p-5 shadow-[0_18px_50px_rgba(128,0,0,.08)] sm:p-6">
     <div className="flex flex-wrap items-start gap-3"><div><p className="text-xs font-bold uppercase tracking-[.16em] text-[#800000]">Interactive Neural Network</p><p className="mt-1 text-sm text-slate-500">Configure the architecture, then watch each layer activate.</p></div></div>
     <div className="mt-5 grid grid-cols-2 gap-2 border-y border-stone-100 py-4 sm:grid-cols-5">
-      {architectureControls.map(({ label, value, onChange, options }) => <label key={String(label)} className="text-[10px] font-bold uppercase tracking-wide text-slate-500">{label}<span className="relative mt-1 block"><select value={String(value)} onChange={(event) => (onChange as (value: string) => void)(event.target.value)} className="w-full appearance-none rounded-md border border-stone-200 bg-[#faf7f2] px-2 py-2 pr-7 text-xs font-semibold normal-case tracking-normal text-slate-700 outline-none focus:border-[#800000] focus:ring-2 focus:ring-[#800000]/15">{(options as string[]).map((option) => <option key={option}>{option}</option>)}</select><ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2 top-2 size-3 text-slate-400" /></span></label>)}
-      <label className="col-span-2 text-[10px] font-bold uppercase tracking-wide text-slate-500 sm:col-span-1">Activation<span className="relative mt-1 block"><select value={activation} onChange={(event) => { setActivation(event.target.value); setRan(false) }} className="w-full appearance-none rounded-md border border-stone-200 bg-[#faf7f2] px-2 py-2 pr-7 text-xs font-semibold normal-case tracking-normal text-slate-700 outline-none focus:border-[#800000] focus:ring-2 focus:ring-[#800000]/15">{['Linear','Sigmoid','Tanh','ReLU','Leaky ReLU','Binary Step','Bipolar Step','Softmax'].map((option) => <option key={option}>{option}</option>)}</select><ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2 top-2 size-3 text-slate-400" /></span></label>
+      {architectureControls.map(({ label, value, onChange, options }) => <label key={label} className="text-[10px] font-bold uppercase tracking-wide text-slate-500">{label}<span className="relative mt-1 block"><select value={String(value)} onChange={(event) => onChange(event.target.value)} className="w-full appearance-none rounded-md border border-stone-200 bg-[#faf7f2] px-2 py-2 pr-7 text-xs font-semibold normal-case tracking-normal text-slate-700 outline-none focus:border-[#800000] focus:ring-2 focus:ring-[#800000]/15">{options.map((option) => <option key={option}>{option}</option>)}</select><ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2 top-2 size-3 text-slate-400" /></span></label>)}
+      <label className="col-span-2 text-[10px] font-bold uppercase tracking-wide text-slate-500 sm:col-span-1">Activation<span className="relative mt-1 block"><select value={activation} onChange={(event) => { setActivation(event.target.value); setRan(false); setStage(0) }} className="w-full appearance-none rounded-md border border-stone-200 bg-[#faf7f2] px-2 py-2 pr-7 text-xs font-semibold normal-case tracking-normal text-slate-700 outline-none focus:border-[#800000] focus:ring-2 focus:ring-[#800000]/15">{['Linear','Sigmoid','Tanh','ReLU','Leaky ReLU','Binary Step','Bipolar Step','Softmax'].map((option) => <option key={option}>{option}</option>)}</select><ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2 top-2 size-3 text-slate-400" /></span></label>
     </div>
-    <svg viewBox="0 0 420 180" className="mx-auto mt-4 h-auto w-full max-w-[520px]" role="img" aria-label={`${inputCount} input neurons connected through ${hiddenLayers} hidden layers to ${outputCount} output neurons`}><g aria-hidden="true">{layerPositions.slice(0, -1).flatMap((layer, layerIndex) => layer.ys.flatMap((y, neuronIndex) => layerPositions[layerIndex + 1].ys.map((nextY, nextIndex) => <line key={`${layerIndex}-${neuronIndex}-${nextIndex}`} x1={layer.x + 15} y1={y} x2={layerPositions[layerIndex + 1].x - 15} y2={nextY} stroke={ran && stage > layerIndex ? '#c7a399' : '#ddd1ca'} strokeWidth="1.5" />)))}</g>{layerPositions.map((layer, layerIndex) => <g key={layerIndex} stroke="#800000" strokeWidth="1.5">{layer.ys.map((y, neuronIndex) => <g key={neuronIndex}><circle cx={layer.x} cy={y} r={layerIndex === layerPositions.length - 1 ? 14 : 12} fill={neuronFill(layerIndex)} /><text x={layer.x} y={y + 3} textAnchor="middle" fontSize="8" fontWeight="400" stroke="none" fill={ran && stage >= layerIndex ? 'white' : '#800000'}>{layerIndex === 0 ? `x${neuronIndex + 1}` : layerIndex === layerPositions.length - 1 ? `y${neuronIndex + 1}` : `h${neuronIndex + 1}`}</text></g>)}<text x={layer.x} y="174" textAnchor="middle" fontSize="7" fontWeight="400" stroke="none" fill="#64748b">{layerIndex === 0 ? 'INPUT' : layerIndex === layerPositions.length - 1 ? 'OUTPUT' : `HIDDEN ${layerIndex}`}</text></g>)}</svg>
-    <div className="mt-2 flex flex-wrap items-end gap-3 border-t border-stone-100 pt-4"><label className="min-w-28 flex-1 text-xs font-semibold text-slate-600">x₁ = {inputs[0].toFixed(2)}<input aria-label="Input x1" type="range" min="0" max="1" step="0.01" value={inputs[0]} onChange={(event) => setInputs([Number(event.target.value), inputs[1]])} className="mt-2 w-full accent-[#800000]" /></label><label className="min-w-28 flex-1 text-xs font-semibold text-slate-600">x₂ = {inputs[1].toFixed(2)}<input aria-label="Input x2" type="range" min="0" max="1" step="0.01" value={inputs[1]} onChange={(event) => setInputs([inputs[0], Number(event.target.value)])} className="mt-2 w-full accent-[#800000]" /></label><div className="flex gap-2"><button onClick={run} className="rounded-lg bg-[#800000] px-4 py-2 text-xs font-semibold text-white hover:bg-[#990000]">Run Forward Pass</button><button onClick={step} className="rounded-lg border border-stone-300 px-3 py-2 text-xs font-semibold text-slate-700">Step</button><button onClick={reset} className="rounded-lg border border-stone-300 px-3 py-2 text-xs font-semibold text-slate-700">Reset</button></div></div>
+
+    <svg viewBox="0 0 420 180" className="mx-auto mt-4 h-auto w-full max-w-[520px]" role="img" aria-label={`${inputCount} input neurons connected through ${hiddenLayers} hidden layers to ${outputCount} output neurons`}>
+      <g aria-hidden="true">{layerPositions.slice(0, -1).flatMap((layer, layerIndex) => layer.ys.flatMap((y, neuronIndex) => layerPositions[layerIndex + 1].ys.map((nextY, nextIndex) => <line key={`${layerIndex}-${neuronIndex}-${nextIndex}`} x1={layer.x + 15} y1={y} x2={layerPositions[layerIndex + 1].x - 15} y2={nextY} stroke={ran && stage > layerIndex ? '#c7a399' : '#ddd1ca'} strokeWidth="1.5" />)))}</g>
+      {layerPositions.map((layer, layerIndex) => <g key={layerIndex} stroke="#800000" strokeWidth="1.5">{layer.ys.map((y, neuronIndex) => <g key={neuronIndex}><circle cx={layer.x} cy={y} r={layerIndex === layerPositions.length - 1 ? 14 : 12} fill={neuronFill(layerIndex)} /><text x={layer.x} y={y + 3} textAnchor="middle" fontSize="8" fontWeight="400" stroke="none" fill={ran && stage >= layerIndex ? 'white' : '#800000'}>{layerIndex === 0 ? `x${neuronIndex + 1}` : layerIndex === layerPositions.length - 1 ? `y${neuronIndex + 1}` : `h${layerIndex}.${neuronIndex + 1}`}</text></g>)}<text x={layer.x} y="174" textAnchor="middle" fontSize="7" fontWeight="400" stroke="none" fill="#64748b">{layerIndex === 0 ? 'INPUT' : layerIndex === layerPositions.length - 1 ? 'OUTPUT' : `HIDDEN ${layerIndex}`}</text></g>)}
+    </svg>
+
+    <div className="mt-2 flex flex-wrap items-end gap-3 border-t border-stone-100 pt-4">
+      {inputs.map((value, index) => <label key={index} className="min-w-28 flex-1 text-xs font-semibold text-slate-600">x{index + 1} = {value.toFixed(2)}<input aria-label={`Input x${index + 1}`} type="range" min="0" max="1" step="0.01" value={value} onChange={(event) => { setInputs((current) => current.map((item, itemIndex) => itemIndex === index ? Number(event.target.value) : item)); setRan(false); setStage(0) }} className="mt-2 w-full accent-[#800000]" /></label>)}
+      <div className="flex gap-2"><button onClick={run} className="rounded-lg bg-[#800000] px-4 py-2 text-xs font-semibold text-white hover:bg-[#990000]">Run Forward Pass</button><button onClick={step} className="rounded-lg border border-stone-300 px-3 py-2 text-xs font-semibold text-slate-700">Step</button><button onClick={reset} className="rounded-lg border border-stone-300 px-3 py-2 text-xs font-semibold text-slate-700">Reset</button></div>
+    </div>
+
     <div className="mt-3 flex flex-wrap gap-4 text-xs"><button onClick={() => setShowCalculations((value) => !value)} className="font-semibold text-[#800000]">{showCalculations ? 'Hide' : 'Show'} calculations</button><span className="text-slate-500">{inputCount} → {layerSizes.slice(1, -1).join(' → ') || 'direct'} → {outputCount}</span></div>
-    {ran ? <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#fff7f2] px-3 py-2 text-xs"><span><strong className="text-[#800000]">Output:</strong> {values.join(', ')}</span><span>Activation: {activation}</span><span>State: {stage === layerSizes.length - 1 ? 'Complete' : `Layer ${stage}`}</span></div> : <p className="mt-4 text-xs text-slate-500">Run the network to see the forward-pass result.</p>}
-    {showCalculations && <div className="mt-3 rounded-lg border border-stone-200 bg-white p-3 text-xs leading-6 text-slate-600"><p className="font-semibold text-[#1f2937]">Forward-pass calculation</p><p className="mt-1">z = Σ(input × weight) + bias, then apply {activation} to each neuron.</p><p>Current output: {values.join(', ')}</p></div>}
+    {ran ? <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#fff7f2] px-3 py-2 text-xs"><span><strong className="text-[#800000]">Output:</strong> {values.map((value) => value.toFixed(2)).join(', ')}</span><span>Activation: {activation}</span><span>State: {stage === layerSizes.length - 1 ? 'Complete' : `Layer ${stage}`}</span></div> : <p className="mt-4 text-xs text-slate-500">Run the network to see the forward-pass result.</p>}
+
+    <div className="mt-2 rounded-lg bg-[#faf7f2] px-3 py-2 text-[10px] leading-5 text-slate-600">
+      <p><strong className="text-[#800000]">Weights:</strong> {forwardPass.connectionLabels.join(' · ')}</p>
+      <p><strong className="text-[#800000]">Biases:</strong> {forwardPass.biasLabels.join(' · ')}</p>
+    </div>
+
+    {showCalculations && <div className="mt-3 rounded-lg border border-stone-200 bg-white p-3 text-xs leading-6 text-slate-600"><p className="font-semibold text-[#1f2937]">Forward-pass calculation</p><p className="mt-1">z = Σ(input × weight) + bias, then apply {activation} to each neuron.</p>{forwardPass.layerOutputs.map((layer, index) => <p key={index}>{index === 0 ? 'Inputs' : index === layerSizes.length - 1 ? 'Output' : `Hidden layer ${index}`}: {layer.map((value) => value.toFixed(3)).join(', ')}</p>)}</div>}
   </div>
 }
 function Home() {
