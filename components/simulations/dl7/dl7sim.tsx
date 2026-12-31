@@ -256,6 +256,40 @@ export default function Dl7Sim() {
     resetResults();
   }
 
+  function drawSamplePreset(preset: "3" | "7" | "circle" | "triangle") {
+    const canvas = drawingCanvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 22;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+
+    if (preset === "3") {
+      ctx.moveTo(95, 70);
+      ctx.bezierCurveTo(185, 50, 195, 130, 125, 140);
+      ctx.bezierCurveTo(200, 148, 195, 225, 95, 210);
+    } else if (preset === "7") {
+      ctx.moveTo(85, 70);
+      ctx.lineTo(195, 70);
+      ctx.lineTo(120, 215);
+    } else if (preset === "circle") {
+      ctx.arc(140, 140, 72, 0, Math.PI * 2);
+    } else {
+      ctx.moveTo(140, 62);
+      ctx.lineTo(212, 208);
+      ctx.lineTo(68, 208);
+      ctx.closePath();
+    }
+    ctx.stroke();
+    setHasDrawing(true);
+    resetResults();
+  }
+
   async function runClassification() {
     const canvas = drawingCanvasRef.current;
     if (!canvas || loading) return;
@@ -401,7 +435,7 @@ export default function Dl7Sim() {
     <main className={styles.container}>
       <header className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>DEEP LEARNING · DL-7</p>
+          <p className={styles.eyebrow}>DEEP LEARNING · DL-5</p>
           <h2>CNN Image Classification Lab</h2>
           <p className={styles.subtitle}>
             Draw a digit or shape and explore how different CNN architectures
@@ -473,6 +507,22 @@ export default function Dl7Sim() {
             </button>
             <button className={styles.secondaryButton} onClick={eraseCanvas}>
               Reset canvas
+            </button>
+            <button
+              className={styles.secondaryButton}
+              onClick={() =>
+                drawSamplePreset(selectedModel.type === "digit" ? "3" : "circle")
+              }
+            >
+              {selectedModel.type === "digit" ? 'Sample "3"' : "Sample Circle"}
+            </button>
+            <button
+              className={styles.secondaryButton}
+              onClick={() =>
+                drawSamplePreset(selectedModel.type === "digit" ? "7" : "triangle")
+              }
+            >
+              {selectedModel.type === "digit" ? 'Sample "7"' : "Sample Triangle"}
             </button>
             <button
               className={styles.runButton}

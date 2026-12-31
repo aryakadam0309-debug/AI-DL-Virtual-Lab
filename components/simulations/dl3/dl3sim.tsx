@@ -242,7 +242,7 @@ export default function Dl3Sim() {
     <div className={styles.simulation}>
       <header className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>DEEP LEARNING · DL-3</p>
+          <p className={styles.eyebrow}>DEEP LEARNING · DL-1</p>
 
           <h2>Optimizers and Learning Rate Comparison</h2>
 

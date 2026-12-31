@@ -330,7 +330,7 @@ export default function Dl6Sim() {
     <main className={styles.container}>
       <header className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>DEEP LEARNING · DL-6</p>
+          <p className={styles.eyebrow}>DEEP LEARNING · DL-4</p>
           <h2>MobileNetV2 Feature Map Visualizer</h2>
           <p className={styles.subtitle}>
             Explore how a convolutional neural network extracts visual

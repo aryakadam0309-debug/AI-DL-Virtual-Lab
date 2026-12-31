@@ -1,3 +1,7 @@
+import { scQuestionBanks } from '@/lib/sc-question-bank';
+import { maQuestionBanks } from '@/lib/ma-question-bank';
+import { stQuestionBanks } from '@/lib/st-question-bank';
+
 export type QuizPhase = 'pre' | 'post';
 
 export interface QuizQuestion {
@@ -12,10 +16,13 @@ export interface ExperimentQuizBank {
   post: QuizQuestion[];
 }
 
-// Content-team question banks: Machine Learning ML-1 to ML-11 and Deep Learning DL-1 to DL-9.
+// Content-team question banks: Machine Learning ML-1 to ML-11, Deep Learning DL-1 to DL-9, and Soft Computing SC-1 to SC-6.
 // Questions, option order, answer keys and explanations are transcribed from the uploaded banks.
 const questionBanks: Record<string, ExperimentQuizBank> = {
-  "ML-1": {
+  ...maQuestionBanks,
+  ...stQuestionBanks,
+  ...scQuestionBanks,
+  "ML-2": {
     "pre": [
       {
         "question": "In supervised learning, the training data consist of:",
@@ -67,7 +74,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "averaging the labels of every training case for each query",
           "fitting one straight line through all points",
           "clustering the test points with k-means",
-          "following feature tests from the root down to a leaf Post-test Easy (Q1 to Q10)"
+          "following feature tests from the root down to a leaf"
         ],
         "answer": 3,
         "explanation": ""
@@ -179,7 +186,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "draws a diagonal line across all features",
           "measures distance to a cluster centroid",
           "tests a threshold on a single feature",
-          "needs every feature at the same time Medium (Q11 to Q20)"
+          "needs every feature at the same time"
         ],
         "answer": 2,
         "explanation": ""
@@ -289,7 +296,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "kernel sparsity",
           "structural instability (high variance)",
           "monotonic convergence",
-          "multicollinearity Hard (Q21 to Q30)"
+          "multicollinearity"
         ],
         "answer": 1,
         "explanation": ""
@@ -406,7 +413,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
       }
     ]
   },
-  "ML-2": {
+  "ML-3": {
     "pre": [
       {
         "question": "The Euclidean distance between the points (0, 0) and (3, 4) is:",
@@ -458,7 +465,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "no prediction",
           "a tie",
           "B",
-          "A Post-test Easy (Q1 to Q10)"
+          "A"
         ],
         "answer": 3,
         "explanation": ""
@@ -570,7 +577,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "farther neighbours get larger votes",
           "only the farthest neighbour votes",
           "closer neighbours get larger votes",
-          "all neighbours vote equally Medium (Q11 to Q20)"
+          "all neighbours vote equally"
         ],
         "answer": 2,
         "explanation": ""
@@ -612,7 +619,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
         "question": "Why does the .632 bootstrap overestimate the accuracy of 1-NN?",
         "options": [
           "k is too large",
-          "ε is always 100% 0",
+          "ε0 is always 100%",
           "Resubstitution accuracy is 100% and still carries weight 0.368",
           "the features are not scaled"
         ],
@@ -680,7 +687,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "leaves both unchanged",
           "raises training error and smooths the boundary",
           "makes the model parametric",
-          "lowers training error and makes the boundary more jagged Hard (Q21 to Q30)"
+          "lowers training error and makes the boundary more jagged"
         ],
         "answer": 1,
         "explanation": ""
@@ -797,7 +804,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
       }
     ]
   },
-  "ML-3": {
+  "ML-4": {
     "pre": [
       {
         "question": "The mean (centroid) of the values 2, 4 and 6 is:",
@@ -849,7 +856,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "is the highest value",
           "is lower than its neighbours but may not be the lowest overall",
           "has zero gradient and zero value",
-          "is always the lowest possible value Post-test Easy (Q1 to Q10)"
+          "is always the lowest possible value"
         ],
         "answer": 1,
         "explanation": ""
@@ -961,7 +968,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "ring shaped",
           "roughly spherical with similar size and density",
           "long and thin",
-          "nested inside each other Medium (Q11 to Q20)"
+          "nested inside each other"
         ],
         "answer": 1,
         "explanation": ""
@@ -1071,7 +1078,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "the data are standardised",
           "K is small",
           "J decreases monotonically and there are only finitely many partitions",
-          "the seeds are random Hard (Q21 to Q30)"
+          "the seeds are random"
         ],
         "answer": 2,
         "explanation": ""
@@ -1188,7 +1195,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
       }
     ]
   },
-  "ML-4": {
+  "ML-1": {
     "pre": [
       {
         "question": "Classification accuracy is the:",
@@ -1240,7 +1247,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "the number of features",
           "the feature scales",
           "the order of the rows",
-          "the class proportions of the full data Post-test Easy (Q1 to Q10)"
+          "the class proportions of the full data"
         ],
         "answer": 3,
         "explanation": ""
@@ -1263,7 +1270,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
         "options": [
           "k = 10",
           "k = 1",
-          "k=2",
+          "k = 2",
           "k = n"
         ],
         "answer": 3,
@@ -1285,7 +1292,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
         "options": [
           "k = 10 with stratification",
           "k = 2 only",
-          "k=1",
+          "k = 1",
           "k = 1000"
         ],
         "answer": 0,
@@ -1352,7 +1359,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "the number of leaves",
           "the sum of squared errors",
           "acc = Pr(C(v) = y)",
-          "the mean of the labels Medium (Q11 to Q20)"
+          "the mean of the labels"
         ],
         "answer": 2,
         "explanation": ""
@@ -1399,7 +1406,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "33.3%"
         ],
         "answer": 1,
-        "explanation": "The left-out case always belongs to the class that now has one fewer training example, so the majority vote picks"
+        "explanation": "The left-out case always belongs to the class that now has one fewer training example, so the majority vote picks another class."
       },
       {
         "question": "For the same majority predictor, which protocol estimates the true 33.3% baseline?",
@@ -1462,7 +1469,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "pessimistically biased",
           "exactly equal to test error",
           "optimistically biased",
-          "unbiased Hard (Q21 to Q30)"
+          "unbiased"
         ],
         "answer": 2,
         "explanation": ""
@@ -1631,7 +1638,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "add more features",
           "remove all variance",
           "label the data",
-          "represent the data with fewer features while keeping most of the information Post-test Easy (Q1 to Q10)"
+          "represent the data with fewer features while keeping most of the information"
         ],
         "answer": 3,
         "explanation": ""
@@ -1687,7 +1694,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
         "options": [
           "X = UV",
           "X = USVᵀ",
-          "X=U+S+V",
+          "X = U + S + V",
           "X = SᵀS"
         ],
         "answer": 1,
@@ -1740,10 +1747,10 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
       {
         "question": "The projection onto k components is:",
         "options": [
-          "Z = X/V k      k",
-          "Z = VX k",
+          "Zk = X/Vk",
+          "Zk = VX",
           "Zk = XVk",
-          "Z = X + V k        k Medium (Q11 to Q20)"
+          "Zk = X + Vk"
         ],
         "answer": 2,
         "explanation": ""
@@ -1828,10 +1835,10 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
       {
         "question": "Orthonormal loadings satisfy:",
         "options": [
-          "w = w j       k",
-          "w ᵀw = λ j   k       j",
+          "wj = wk",
+          "wjᵀwk = λj",
           "wjᵀwk = 0 for j ≠ k and 1 for j = k",
-          "w ᵀw = 1 for all j, k j k"
+          "wjᵀwk = 1 for all j, k"
         ],
         "answer": 2,
         "explanation": ""
@@ -1853,7 +1860,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "increase noise",
           "save computation",
           "add labels",
-          "remove the centering step Hard (Q21 to Q30)"
+          "remove the centering step"
         ],
         "answer": 1,
         "explanation": ""
@@ -2022,7 +2029,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "two likelihoods",
           "the mean and the median",
           "the prior and the likelihood",
-          "two priors Post-test Easy (Q1 to Q10)"
+          "two priors"
         ],
         "answer": 2,
         "explanation": ""
@@ -2134,7 +2141,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "all variables used in the later analysis model",
           "only the target",
           "random numbers",
-          "no predictors Medium (Q11 to Q20)"
+          "no predictors"
         ],
         "answer": 0,
         "explanation": ""
@@ -2244,7 +2251,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "using the global mean",
           "deleting the rows",
           "copying the previous value",
-          "drawing from a conditional model given the other variables, cycling through them with Gibbs sampling Hard (Q21 to Q30)"
+          "drawing from a conditional model given the other variables, cycling through them with Gibbs sampling"
         ],
         "answer": 3,
         "explanation": ""
@@ -2413,7 +2420,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "rare compared with normal observations",
           "evenly mixed with normal points",
           "the majority of the data",
-          "always labelled Post-test Easy (Q1 to Q10)"
+          "always labelled"
         ],
         "answer": 0,
         "explanation": ""
@@ -2525,7 +2532,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "identical to each other",
           "few and structurally different from normal points",
           "always at the origin",
-          "numerous and similar to normal points Medium (Q11 to Q20)"
+          "numerous and similar to normal points"
         ],
         "answer": 1,
         "explanation": ""
@@ -2635,7 +2642,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "removes the need for random splits",
           "increases bias",
           "labels the data",
-          "reduces the variance of the path length estimate Hard (Q21 to Q30)"
+          "reduces the variance of the path length estimate"
         ],
         "answer": 3,
         "explanation": ""
@@ -2804,7 +2811,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "undefined",
           "e",
           "1",
-          "0 Post-test Easy (Q1 to Q10)"
+          "0"
         ],
         "answer": 2,
         "explanation": ""
@@ -2916,7 +2923,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "a random variable",
           "a linear function of the predictors",
           "a tree of the predictors",
-          "independent of the predictors Medium (Q11 to Q20)"
+          "independent of the predictors"
         ],
         "answer": 1,
         "explanation": ""
@@ -3026,7 +3033,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "a change in log-odds",
           "a weight on the log scale",
           "a direct change in probability, ignoring the logit transformation",
-          "an odds ratio after exponentiating Hard (Q21 to Q30)"
+          "an odds ratio after exponentiating"
         ],
         "answer": 2,
         "explanation": ""
@@ -3195,7 +3202,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "1",
           "5",
           "3",
-          "0 Post-test Easy (Q1 to Q10)"
+          "0"
         ],
         "answer": 0,
         "explanation": ""
@@ -3227,10 +3234,10 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
       {
         "question": "Support vectors are the training points with:",
         "options": [
-          "α > 0 i",
-          "α = 0 i",
+          "αi > 0",
+          "αi = 0",
           "yi = 0",
-          "ξ < 0 i"
+          "ξi < 0"
         ],
         "answer": 0,
         "explanation": ""
@@ -3269,12 +3276,12 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
         "explanation": ""
       },
       {
-        "question": "The Gaussian RBF kernel is: −z",
+        "question": "The Gaussian RBF kernel is:",
         "options": [
-          "1/(1 + e )",
-          "exp(−γ‖v − v ‖²) i   j",
+          "1/(1 + e−z)",
+          "exp(−γ‖vi − vj‖²)",
           "viᵀvj",
-          "‖v − v ‖ i  j"
+          "‖vi − vj‖"
         ],
         "answer": 1,
         "explanation": ""
@@ -3285,7 +3292,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "majority vote of neighbours",
           "the Gini index",
           "the mean of the features",
-          "sign(Σ α y K(v , v) + b) i i   i"
+          "sign(Σ αiyiK(vi, v) + b)"
         ],
         "answer": 3,
         "explanation": ""
@@ -3307,7 +3314,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "uncalibrated decision values, not probabilities",
           "calibrated probabilities",
           "cluster labels",
-          "tree depths Medium (Q11 to Q20)"
+          "tree depths"
         ],
         "answer": 0,
         "explanation": ""
@@ -3417,7 +3424,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "grid search with cross-validation, tuned jointly",
           "using the test set",
           "setting them to 1",
-          "using training accuracy Hard (Q21 to Q30)"
+          "using training accuracy"
         ],
         "answer": 0,
         "explanation": ""
@@ -3505,7 +3512,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "the raw feature values",
           "tree splits",
           "class priors",
-          "inner products K(v , v ) i   j"
+          "inner products K(vi, vj)"
         ],
         "answer": 3,
         "explanation": ""
@@ -3586,7 +3593,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "balanced grouping",
           "binary graphing",
           "batch gradient",
-          "bootstrap aggregation Post-test Easy (Q1 to Q10)"
+          "bootstrap aggregation"
         ],
         "answer": 3,
         "explanation": ""
@@ -3631,7 +3638,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
         "options": [
           "m = p²",
           "m = ⌊√p⌋",
-          "m=1",
+          "m = 1",
           "m = 2p"
         ],
         "answer": 1,
@@ -3698,7 +3705,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "identical in interpretation",
           "always a single rule",
           "harder to interpret",
-          "easier to interpret Medium (Q11 to Q20)"
+          "easier to interpret"
         ],
         "answer": 2,
         "explanation": ""
@@ -3808,7 +3815,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "always find the best feature",
           "raise the OOB error to zero",
           "remove the noise",
-          "select only uninformative variables at many splits Hard (Q21 to Q30)"
+          "select only uninformative variables at many splits"
         ],
         "answer": 3,
         "explanation": ""
@@ -3977,7 +3984,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "their errors may partly cancel",
           "it makes the training faster",
           "it removes the need for data",
-          "they always make the same errors Post-test Easy (Q1 to Q10)"
+          "they always make the same errors"
         ],
         "answer": 0,
         "explanation": ""
@@ -4089,7 +4096,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "different, weakly correlated errors",
           "no errors",
           "identical errors",
-          "only false positives Medium (Q11 to Q20)"
+          "only false positives"
         ],
         "answer": 0,
         "explanation": ""
@@ -4199,7 +4206,7 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
           "diversity guarantees zero error",
           "correlated errors cancel automatically",
           "uncorrelated errors average out",
-          "diversity removes the labels Hard (Q21 to Q30)"
+          "diversity removes the labels"
         ],
         "answer": 2,
         "explanation": ""
@@ -4316,6 +4323,3135 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
       }
     ]
   },
+  "AI-1": {
+    "pre": [
+      {
+        "question": "Which search uses a FIFO queue for its frontier?",
+        "options": [
+          "BFS",
+          "DFS",
+          "Greedy best-first",
+          "Hill climbing"
+        ],
+        "answer": 0,
+        "explanation": "BFS expands the oldest frontier node first."
+      },
+      {
+        "question": "A* ranks nodes by which value?",
+        "options": [
+          "g(n) only",
+          "h(n) only",
+          "g(n) + h(n)",
+          "g(n) − h(n)"
+        ],
+        "answer": 2,
+        "explanation": "A* adds cost so far and estimated cost to go."
+      },
+      {
+        "question": "What does a heuristic h(n) estimate?",
+        "options": [
+          "Cost from the start to n",
+          "Memory used",
+          "Number of walls",
+          "Cost from n to the goal"
+        ],
+        "answer": 3,
+        "explanation": "h estimates the remaining cost to the goal."
+      },
+      {
+        "question": "Which search uses a stack (LIFO) for its frontier?",
+        "options": [
+          "BFS",
+          "A*",
+          "DFS",
+          "Dijkstra"
+        ],
+        "answer": 2,
+        "explanation": "DFS always expands the newest node first."
+      },
+      {
+        "question": "What is the Manhattan distance between (0,0) and (3,4)?",
+        "options": [
+          "5",
+          "7",
+          "12",
+          "1"
+        ],
+        "answer": 1,
+        "explanation": "3 + 4 = 7."
+      }
+    ],
+    "post": [
+      {
+        "question": "The set of all states reachable from the initial state is the",
+        "options": [
+          "goal test",
+          "frontier",
+          "heuristic",
+          "state space"
+        ],
+        "answer": 3,
+        "explanation": "This is the definition of the state space."
+      },
+      {
+        "question": "The frontier contains nodes that are",
+        "options": [
+          "generated but not yet expanded",
+          "already expanded",
+          "walls",
+          "the goal only"
+        ],
+        "answer": 0,
+        "explanation": "Frontier = waiting nodes."
+      },
+      {
+        "question": "BFS is optimal when",
+        "options": [
+          "all step costs are equal",
+          "step costs differ widely",
+          "the grid has no walls only",
+          "h is admissible"
+        ],
+        "answer": 0,
+        "explanation": "BFS minimises the number of steps."
+      },
+      {
+        "question": "Which of these is an informed search algorithm?",
+        "options": [
+          "BFS",
+          "DFS",
+          "Random walk",
+          "A*"
+        ],
+        "answer": 3,
+        "explanation": "A* uses a heuristic."
+      },
+      {
+        "question": "A heuristic is admissible if it",
+        "options": [
+          "is always zero",
+          "never overestimates the true cost to the goal",
+          "always overestimates",
+          "is computed from the path"
+        ],
+        "answer": 1,
+        "explanation": "Admissible means optimistic."
+      },
+      {
+        "question": "Greedy best-first search orders nodes by",
+        "options": [
+          "g(n)",
+          "g(n) + h(n)",
+          "h(n)",
+          "depth"
+        ],
+        "answer": 2,
+        "explanation": "f(n) = h(n) for greedy search."
+      },
+      {
+        "question": "Which heuristic is natural for a 4-move grid?",
+        "options": [
+          "Cosine similarity",
+          "Hamming distance",
+          "Manhattan distance",
+          "Number of walls"
+        ],
+        "answer": 2,
+        "explanation": "It counts the minimum horizontal plus vertical moves."
+      },
+      {
+        "question": "Uniform-cost search expands the node with the lowest",
+        "options": [
+          "h(n)",
+          "g(n)",
+          "depth",
+          "f(n) = h(n)"
+        ],
+        "answer": 1,
+        "explanation": "It orders the frontier by cost so far."
+      },
+      {
+        "question": "A search algorithm is complete if it",
+        "options": [
+          "is fast",
+          "uses little memory",
+          "always finds a solution when one exists",
+          "always finds the cheapest solution"
+        ],
+        "answer": 2,
+        "explanation": "This is completeness."
+      },
+      {
+        "question": "BFS needs a lot of memory mainly because it",
+        "options": [
+          "stores the whole frontier",
+          "stores walls",
+          "recomputes h",
+          "uses recursion"
+        ],
+        "answer": 0,
+        "explanation": "The frontier grows like bᵈ."
+      },
+      {
+        "question": "With b = 3, how many nodes are at depth 4?",
+        "options": [
+          "12",
+          "64",
+          "81",
+          "243"
+        ],
+        "answer": 2,
+        "explanation": "3⁴ = 81."
+      },
+      {
+        "question": "DFS on a graph with cycles and no visited set can",
+        "options": [
+          "run forever",
+          "always find the shortest path",
+          "be optimal",
+          "use no memory"
+        ],
+        "answer": 0,
+        "explanation": "It may keep revisiting the same nodes."
+      },
+      {
+        "question": "If h(n) = 0 for all n, A* behaves like",
+        "options": [
+          "DFS",
+          "greedy search",
+          "hill climbing",
+          "uniform-cost search"
+        ],
+        "answer": 3,
+        "explanation": "f(n) = g(n), the same ordering as uniform-cost."
+      },
+      {
+        "question": "On a 4-move grid, compared with Euclidean, the Manhattan heuristic",
+        "options": [
+          "is inadmissible",
+          "cannot be used with A*",
+          "expands more nodes",
+          "is admissible and usually expands fewer nodes"
+        ],
+        "answer": 3,
+        "explanation": "Manhattan ≥ Euclidean and both are admissible."
+      },
+      {
+        "question": "In an open grid with a far goal, which usually explores the fewest nodes?",
+        "options": [
+          "A* with Manhattan",
+          "DFS",
+          "BFS",
+          "Uniform-cost"
+        ],
+        "answer": 0,
+        "explanation": "The heuristic guides the search toward the goal."
+      },
+      {
+        "question": "A node has g = 5 and h = 3. Its f value in A* is",
+        "options": [
+          "2",
+          "8",
+          "15",
+          "3"
+        ],
+        "answer": 1,
+        "explanation": "f = g + h = 8."
+      },
+      {
+        "question": "If A* uses a heuristic that overestimates, the result may be",
+        "options": [
+          "no path at all",
+          "always optimal",
+          "a path that is not optimal",
+          "faster and optimal"
+        ],
+        "answer": 2,
+        "explanation": "Admissibility is needed for the optimality guarantee."
+      },
+      {
+        "question": "The goal is sealed inside walls. Every algorithm will",
+        "options": [
+          "find a path quickly",
+          "explore the reachable region and report no path",
+          "crash",
+          "loop forever with a visited set"
+        ],
+        "answer": 1,
+        "explanation": "With a visited set the search ends after the reachable cells are exhausted."
+      },
+      {
+        "question": "Why can greedy best-first return a longer path than A*?",
+        "options": [
+          "It expands too few nodes",
+          "It uses a stack",
+          "It is not informed",
+          "It ignores cost already spent"
+        ],
+        "answer": 3,
+        "explanation": "It looks only at h."
+      },
+      {
+        "question": "In the lab, 'nodes explored' counts",
+        "options": [
+          "walls drawn",
+          "path cells only",
+          "nodes expanded from the frontier",
+          "heuristic calls only"
+        ],
+        "answer": 2,
+        "explanation": "It counts expansions."
+      },
+      {
+        "question": "For b = 2 and d = 5, the maximum number of nodes generated by BFS (root included) is",
+        "options": [
+          "32",
+          "62",
+          "63",
+          "64"
+        ],
+        "answer": 2,
+        "explanation": "1 + 2 + 4 + 8 + 16 + 32 = 63."
+      },
+      {
+        "question": "DFS with b = 10 and maximum depth m = 20 needs memory on the order of",
+        "options": [
+          "10²⁰ nodes",
+          "200 nodes",
+          "20 nodes",
+          "10 nodes"
+        ],
+        "answer": 1,
+        "explanation": "O(b·m) = about 200."
+      },
+      {
+        "question": "h(A) = 5, h(B) = 2 and the step cost from A to B is 2. Is h consistent on this edge?",
+        "options": [
+          "Yes, 5 ≤ 2 + 2",
+          "Cannot be decided",
+          "Yes, because h(B) < h(A)",
+          "No, because 5 > 2 + 2"
+        ],
+        "answer": 3,
+        "explanation": "Consistency needs h(A) ≤ c + h(B) = 4; 5 > 4."
+      },
+      {
+        "question": "Manhattan minus Euclidean distance from (1,2) to (4,6) is",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": 2,
+        "explanation": "7 − 5 = 2."
+      },
+      {
+        "question": "A* frontier: A(g=2,h=7), B(g=4,h=4), C(g=6,h=1), D(g=1,h=9). Which node is expanded next?",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "explanation": "f values are 9, 8, 7, 10; the lowest is C."
+      },
+      {
+        "question": "Frontier: A(g=2,h=7), B(g=5,h=3), C(g=9,h=1), D(g=1,h=8). Which nodes do A* and greedy choose, in that order?",
+        "options": [
+          "B and C",
+          "C and B",
+          "A and D",
+          "B and B"
+        ],
+        "answer": 0,
+        "explanation": "A* f = 9, 8, 10, 9, so B; greedy lowest h is C."
+      },
+      {
+        "question": "If diagonal moves of cost 1 are allowed, the Manhattan heuristic",
+        "options": [
+          "stays admissible",
+          "becomes consistent",
+          "becomes exact",
+          "becomes inadmissible"
+        ],
+        "answer": 3,
+        "explanation": "From (0,0) to (1,1) Manhattan = 2 but the true cost is 1. †"
+      },
+      {
+        "question": "Weighted A* with f = g + 2h returns a path whose cost is",
+        "options": [
+          "always optimal",
+          "at most 2 × optimal for an admissible h",
+          "at most half of optimal",
+          "unrelated to optimal"
+        ],
+        "answer": 1,
+        "explanation": "Weight w gives a w-suboptimality bound. †"
+      },
+      {
+        "question": "Iterative-deepening DFS is attractive because it",
+        "options": [
+          "is complete and optimal for unit costs with O(b·d) memory",
+          "has no repeated work",
+          "uses a priority queue",
+          "needs a heuristic"
+        ],
+        "answer": 0,
+        "explanation": "It combines BFS guarantees with DFS memory. †"
+      },
+      {
+        "question": "On a large empty 4-move grid with a visited set, how many cells does BFS expand within Manhattan distance 3 of the start?",
+        "options": [
+          "12",
+          "16",
+          "25",
+          "36"
+        ],
+        "answer": 2,
+        "explanation": "1 + 4 + 8 + 12 = 25."
+      }
+    ]
+  },
+  "AI-2": {
+    "pre": [
+      {
+        "question": "In a CSP, a solution is",
+        "options": [
+          "any assignment of values",
+          "the first value tried",
+          "the variable with the largest domain",
+          "a complete assignment that satisfies all constraints"
+        ],
+        "answer": 3,
+        "explanation": "All variables must be assigned and no constraint broken."
+      },
+      {
+        "question": "How many variables are there in a standard Sudoku?",
+        "options": [
+          "9",
+          "27",
+          "81",
+          "729"
+        ],
+        "answer": 2,
+        "explanation": "One variable per cell, 9 × 9 = 81."
+      },
+      {
+        "question": "What does backtracking do when no value works for a variable?",
+        "options": [
+          "Undoes the last assignment and tries another",
+          "Stops and returns success",
+          "Deletes the puzzle",
+          "Restarts with random values"
+        ],
+        "answer": 0,
+        "explanation": "It goes back one step."
+      },
+      {
+        "question": "The domain of a variable is",
+        "options": [
+          "its name",
+          "the set of values it may take",
+          "its constraints",
+          "its neighbours"
+        ],
+        "answer": 1,
+        "explanation": "The domain lists the allowed values."
+      },
+      {
+        "question": "Which rule applies to Sudoku?",
+        "options": [
+          "Digits increase left to right",
+          "Digits must be prime",
+          "Each row sums to 10",
+          "No repeated digit in a row, column or box"
+        ],
+        "answer": 3,
+        "explanation": "These are the all-different constraints."
+      }
+    ],
+    "post": [
+      {
+        "question": "The three parts of a CSP are",
+        "options": [
+          "nodes, edges, weights",
+          "inputs, outputs, loss",
+          "states, actions, rewards",
+          "variables, domains, constraints"
+        ],
+        "answer": 3,
+        "explanation": "That is the definition of a CSP."
+      },
+      {
+        "question": "At the start, an empty Sudoku cell has the domain",
+        "options": [
+          "{1,…,9}",
+          "{0,1}",
+          "{1,…,81}",
+          "empty"
+        ],
+        "answer": 0,
+        "explanation": "Any digit 1 to 9 is allowed."
+      },
+      {
+        "question": "Forward checking, after an assignment,",
+        "options": [
+          "removes conflicting values from neighbours' domains",
+          "re-runs the whole search",
+          "chooses the goal",
+          "sorts the domains"
+        ],
+        "answer": 0,
+        "explanation": "It prunes the neighbours straight away."
+      },
+      {
+        "question": "Which heuristic picks the variable with the fewest legal values?",
+        "options": [
+          "LCV",
+          "MRV",
+          "Manhattan",
+          "Greedy"
+        ],
+        "answer": 1,
+        "explanation": "MRV = minimum remaining values."
+      },
+      {
+        "question": "A constraint between two variables is called",
+        "options": [
+          "unary",
+          "binary",
+          "global",
+          "ternary"
+        ],
+        "answer": 1,
+        "explanation": "Binary constraints involve two variables."
+      },
+      {
+        "question": "The backtrack counter increases when",
+        "options": [
+          "a value is assigned",
+          "a clue is shown",
+          "a puzzle is loaded",
+          "a dead end forces an undo"
+        ],
+        "answer": 3,
+        "explanation": "Each undo step is a backtrack."
+      },
+      {
+        "question": "An empty domain after an assignment means",
+        "options": [
+          "the puzzle is solved",
+          "a new variable is added",
+          "the current partial assignment fails",
+          "a constraint is removed"
+        ],
+        "answer": 2,
+        "explanation": "No legal value remains for that variable."
+      },
+      {
+        "question": "In a constraint graph, edges represent",
+        "options": [
+          "variables",
+          "domains",
+          "constraints",
+          "solutions"
+        ],
+        "answer": 2,
+        "explanation": "Edges join variables that share a constraint."
+      },
+      {
+        "question": "Arc consistency requires that every value in Di",
+        "options": [
+          "has a supporting value in Dj",
+          "is odd",
+          "is the largest",
+          "appears twice"
+        ],
+        "answer": 0,
+        "explanation": "Each value must be compatible with something."
+      },
+      {
+        "question": "Compared with plain backtracking, forward checking usually",
+        "options": [
+          "needs more backtracks",
+          "ignores constraints",
+          "has no effect",
+          "needs fewer backtracks"
+        ],
+        "answer": 3,
+        "explanation": "Early pruning avoids dead ends."
+      },
+      {
+        "question": "A triangle of three mutually different regions is coloured with only 2 colours. The CSP has",
+        "options": [
+          "one solution",
+          "two solutions",
+          "no solution",
+          "six solutions"
+        ],
+        "answer": 2,
+        "explanation": "Three mutually different variables need three values."
+      },
+      {
+        "question": "Dᴀ = Dʙ = {1,2,3} with the constraint A < B. After REVISE(A,B), Dᴀ is",
+        "options": [
+          "{1,2,3}",
+          "{2,3}",
+          "{1,2}",
+          "{1}"
+        ],
+        "answer": 2,
+        "explanation": "A = 3 has no larger B, so it is removed."
+      },
+      {
+        "question": "A Sudoku cell's row has {1,2,3,4}, its column {5,6} and its box {7}. How many candidates remain?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "7"
+        ],
+        "answer": 1,
+        "explanation": "8 and 9 remain."
+      },
+      {
+        "question": "How many all-different constraints are there in standard Sudoku?",
+        "options": [
+          "9",
+          "18",
+          "27",
+          "81"
+        ],
+        "answer": 2,
+        "explanation": "9 rows + 9 columns + 9 boxes."
+      },
+      {
+        "question": "Chain A ≠ B, B ≠ C with all domains {R,G}. After A = R and forward checking, the domains of B and C are",
+        "options": [
+          "both empty",
+          "B = {R}, C = {G}",
+          "B = {G}, C = {G}",
+          "B = {G}, C = {R,G}"
+        ],
+        "answer": 3,
+        "explanation": "C is not a neighbour of A, so FC does not change it."
+      },
+      {
+        "question": "MRV selects",
+        "options": [
+          "the cell with the fewest candidates",
+          "the cell with the most candidates",
+          "the top-left cell",
+          "a random cell"
+        ],
+        "answer": 0,
+        "explanation": "It targets the most constrained variable."
+      },
+      {
+        "question": "The degree heuristic breaks ties by choosing the variable that",
+        "options": [
+          "has the largest domain",
+          "was assigned last",
+          "is in no constraints",
+          "is in the most constraints with unassigned variables"
+        ],
+        "answer": 3,
+        "explanation": "It is the one that restricts others the most."
+      },
+      {
+        "question": "LCV orders values so that the first value tried",
+        "options": [
+          "rules out the fewest choices for neighbours",
+          "rules out the most choices",
+          "is the largest",
+          "is random"
+        ],
+        "answer": 0,
+        "explanation": "It keeps future options open."
+      },
+      {
+        "question": "Running arc consistency before search helps because",
+        "options": [
+          "it adds new variables",
+          "it shrinks domains and so cuts branches",
+          "it removes constraints",
+          "it guarantees a solution"
+        ],
+        "answer": 1,
+        "explanation": "Smaller domains give a smaller tree."
+      },
+      {
+        "question": "In the lab, a higher backtrack count for the same puzzle means",
+        "options": [
+          "the puzzle is easier",
+          "the solver hit more dead ends",
+          "fewer assignments",
+          "a bug"
+        ],
+        "answer": 1,
+        "explanation": "Backtracks count dead ends."
+      },
+      {
+        "question": "A triangle constraint graph has A ≠ B, B ≠ C, A ≠ C. How many arcs does AC-3 start with?",
+        "options": [
+          "3",
+          "6",
+          "9",
+          "12"
+        ],
+        "answer": 1,
+        "explanation": "Each binary constraint gives two directed arcs, 3 × 2 = 6."
+      },
+      {
+        "question": "The worst-case time of AC-3 with c binary constraints and domain size d is",
+        "options": [
+          "O(c·d³)",
+          "O(c + d)",
+          "O(d!)",
+          "O(c·log d)"
+        ],
+        "answer": 0,
+        "explanation": "Each arc can be revised up to d times at cost d² each."
+      },
+      {
+        "question": "Why can a puzzle remain unsolved after full arc consistency?",
+        "options": [
+          "Domains become negative",
+          "Arc consistency adds values",
+          "Constraints disappear",
+          "Arc consistency removes only values with no support, so several consistent values can remain"
+        ],
+        "answer": 3,
+        "explanation": "Pairwise consistency does not guarantee a global solution."
+      },
+      {
+        "question": "Three variables each have a domain of size 4. Complete assignments before applying constraints:",
+        "options": [
+          "12",
+          "24",
+          "64",
+          "81"
+        ],
+        "answer": 2,
+        "explanation": "4 × 4 × 4 = 64."
+      },
+      {
+        "question": "A ≠ B with Dᴀ = {R} and Dʙ = {R,G}. REVISE(B, A) gives",
+        "options": [
+          "Dʙ = {R,G}",
+          "Dʙ = {G}",
+          "Dʙ = {R}",
+          "Dʙ = ∅"
+        ],
+        "answer": 1,
+        "explanation": "B = R has no value of A that differs from it, so it is removed."
+      },
+      {
+        "question": "After A = 1 and B = 2, a variable C has D = {1,2} with constraints C ≠ A and C > B. Forward checking",
+        "options": [
+          "leaves D unchanged",
+          "leaves C = {2}",
+          "solves the puzzle",
+          "empties D, so it backtracks at once"
+        ],
+        "answer": 3,
+        "explanation": "C ≠ 1 removes 1, and C > 2 removes 2, so the domain is empty."
+      },
+      {
+        "question": "MRV is called fail-first because",
+        "options": [
+          "it picks the variable most likely to fail soon, so the tree is pruned early",
+          "it always fails",
+          "it picks variables at random",
+          "it ignores constraints"
+        ],
+        "answer": 0,
+        "explanation": "Early failure cuts large subtrees."
+      },
+      {
+        "question": "A cell is left with the single candidate {4}. A sensible solver",
+        "options": [
+          "tries every digit",
+          "skips the cell",
+          "backtracks",
+          "assigns 4 and propagates to its row, column and box"
+        ],
+        "answer": 3,
+        "explanation": "Single-candidate cells are forced moves."
+      },
+      {
+        "question": "How many pairwise ≠ constraints replace one AllDifferent over 9 cells? †",
+        "options": [
+          "9",
+          "18",
+          "36",
+          "72"
+        ],
+        "answer": 2,
+        "explanation": "C(9,2) = 36."
+      },
+      {
+        "question": "Min-conflicts local search † solves large n-queens by",
+        "options": [
+          "trying all assignments",
+          "changing a conflicted variable to the value with the fewest conflicts",
+          "sorting domains",
+          "running AC-3 only"
+        ],
+        "answer": 1,
+        "explanation": "It repairs a full assignment step by step."
+      }
+    ]
+  },
+  "AI-3": {
+    "pre": [
+      {
+        "question": "A fuzzy membership value lies in the range",
+        "options": [
+          "0 to 100",
+          "−1 to 1",
+          "0 to 1",
+          "0 to infinity"
+        ],
+        "answer": 2,
+        "explanation": "Membership degrees are between 0 and 1."
+      },
+      {
+        "question": "Using min for AND, what is min(0.3, 0.8)?",
+        "options": [
+          "0.3",
+          "0.8",
+          "1.1",
+          "0.24"
+        ],
+        "answer": 0,
+        "explanation": "The smaller value is taken."
+      },
+      {
+        "question": "Fuzzification converts",
+        "options": [
+          "a fuzzy set into a number",
+          "a crisp input into membership degrees",
+          "rules into code",
+          "a set into a rule"
+        ],
+        "answer": 1,
+        "explanation": "It maps the input to degrees of the sets."
+      },
+      {
+        "question": "Which step converts a fuzzy output into one crisp number?",
+        "options": [
+          "Fuzzification",
+          "Aggregation",
+          "Implication",
+          "Defuzzification"
+        ],
+        "answer": 3,
+        "explanation": "Defuzzification gives the final value."
+      },
+      {
+        "question": "'IF temperature is hot THEN fan is high' is an example of",
+        "options": [
+          "a membership function",
+          "a fuzzy rule",
+          "a defuzzifier",
+          "a crisp set"
+        ],
+        "answer": 1,
+        "explanation": "It is an IF-THEN fuzzy rule."
+      }
+    ],
+    "post": [
+      {
+        "question": "Fuzzy sets were introduced by",
+        "options": [
+          "Zadeh in 1965",
+          "Mamdani in 1975",
+          "Sugeno in 1985",
+          "Turing in 1950"
+        ],
+        "answer": 0,
+        "explanation": "Lotfi Zadeh, 1965."
+      },
+      {
+        "question": "In a crisp set the membership of an element is",
+        "options": [
+          "negative",
+          "any value between 0 and 1",
+          "only 0 or 1",
+          "a probability"
+        ],
+        "answer": 2,
+        "explanation": "Crisp sets have two values."
+      },
+      {
+        "question": "A triangular membership function is defined by",
+        "options": [
+          "one parameter",
+          "two parameters",
+          "five parameters",
+          "three parameters (a, b, c)"
+        ],
+        "answer": 3,
+        "explanation": "The left foot, peak and right foot."
+      },
+      {
+        "question": "If μA(x) = 0.3, then NOT A has membership",
+        "options": [
+          "0.3",
+          "0.7",
+          "1.3",
+          "0"
+        ],
+        "answer": 1,
+        "explanation": "1 − 0.3 = 0.7."
+      },
+      {
+        "question": "Using max for OR, what is max(0.3, 0.8)?",
+        "options": [
+          "0.3",
+          "0.8",
+          "1.1",
+          "0.24"
+        ],
+        "answer": 1,
+        "explanation": "The larger value is taken."
+      },
+      {
+        "question": "The firing strength of a rule is",
+        "options": [
+          "the output value",
+          "the area of the set",
+          "the number of inputs",
+          "the degree to which its IF part is true"
+        ],
+        "answer": 3,
+        "explanation": "It measures how strongly the rule applies."
+      },
+      {
+        "question": "In Mamdani inference, the output of each rule is",
+        "options": [
+          "a fuzzy set",
+          "a crisp number only",
+          "a probability",
+          "a matrix"
+        ],
+        "answer": 0,
+        "explanation": "Mamdani rules have fuzzy-set outputs."
+      },
+      {
+        "question": "Centroid defuzzification finds",
+        "options": [
+          "the highest point of the set",
+          "the smallest value",
+          "the centre of gravity of the aggregated area",
+          "the first non-zero value"
+        ],
+        "answer": 2,
+        "explanation": "It balances the area."
+      },
+      {
+        "question": "A linguistic variable such as Temperature has terms like",
+        "options": [
+          "0 and 1",
+          "Cold, Warm, Hot",
+          "sin, cos",
+          "mean, variance"
+        ],
+        "answer": 1,
+        "explanation": "Terms are words that label fuzzy sets."
+      },
+      {
+        "question": "Fuzzy logic is especially useful when",
+        "options": [
+          "inputs are vague and expert rules exist",
+          "data are exact",
+          "no rules are known",
+          "only images are used"
+        ],
+        "answer": 0,
+        "explanation": "It captures human-like rules for imprecise input."
+      },
+      {
+        "question": "Triangle (10, 20, 30). What is μ(24)?",
+        "options": [
+          "0.4",
+          "0.6",
+          "0.8",
+          "1"
+        ],
+        "answer": 1,
+        "explanation": "(30 − 24)/10 = 0.6."
+      },
+      {
+        "question": "With Warm = triangle (10, 20, 30), μWarm(15) is",
+        "options": [
+          "0",
+          "0.25",
+          "0.5",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "(15 − 10)/10 = 0.5."
+      },
+      {
+        "question": "IF cold AND humid, with μcold = 0.6 and μhumid = 0.4 (min operator), the firing strength is",
+        "options": [
+          "0.24",
+          "0.4",
+          "0.6",
+          "1.0"
+        ],
+        "answer": 1,
+        "explanation": "min(0.6, 0.4) = 0.4."
+      },
+      {
+        "question": "A rule fires at 0.5. Mamdani implication clips the output set at",
+        "options": [
+          "width 0.5",
+          "height 0.5",
+          "centre 0.5",
+          "nothing"
+        ],
+        "answer": 1,
+        "explanation": "The set is cut at the firing strength."
+      },
+      {
+        "question": "The clipped output sets of all rules are combined using",
+        "options": [
+          "min",
+          "max",
+          "sum of squares",
+          "division"
+        ],
+        "answer": 1,
+        "explanation": "Aggregation uses max."
+      },
+      {
+        "question": "Trapezoid (0, 10, 20, 30). The membership at x = 5 and x = 15 is",
+        "options": [
+          "0.5 and 1",
+          "0.25 and 0.5",
+          "1 and 1",
+          "0 and 1"
+        ],
+        "answer": 0,
+        "explanation": "It rises 0 to 1 between 0 and 10 (0.5 at 5) and equals 1 from 10 to 20."
+      },
+      {
+        "question": "Increasing the overlap of neighbouring sets generally makes the output",
+        "options": [
+          "smoother",
+          "more step-like",
+          "always larger",
+          "constant"
+        ],
+        "answer": 0,
+        "explanation": "Overlap blends neighbouring rules."
+      },
+      {
+        "question": "Rules Cold → Low fires at 0.25 and Warm → Medium fires at 0.5. The defuzzified fan speed is",
+        "options": [
+          "equal to Low's centre",
+          "exactly 50 only",
+          "above High",
+          "between Low and Medium, nearer Medium"
+        ],
+        "answer": 3,
+        "explanation": "The stronger rule pulls the centroid toward Medium."
+      },
+      {
+        "question": "If the sets do not overlap at all, the controller output tends to",
+        "options": [
+          "change smoothly",
+          "stay at zero",
+          "jump abruptly between levels",
+          "be random"
+        ],
+        "answer": 2,
+        "explanation": "Only one rule fires at a time."
+      },
+      {
+        "question": "In the lab, the centroid output is shown as",
+        "options": [
+          "a probability",
+          "a rule list",
+          "a membership curve",
+          "one crisp fan-speed value"
+        ],
+        "answer": 3,
+        "explanation": "Defuzzification gives one number."
+      },
+      {
+        "question": "Aggregated set sampled at x = 20, 40, 60 with μ = 0.2, 0.6, 0.4. The discrete centroid is about",
+        "options": [
+          "40.0",
+          "43.3",
+          "50.0",
+          "52.0"
+        ],
+        "answer": 1,
+        "explanation": "Σxμ = 4 + 24 + 24 = 52; Σμ = 1.2; 52/1.2 = 43.3."
+      },
+      {
+        "question": "Sugeno rules: z₁ = 20 with w₁ = 0.25 and z₂ = 50 with w₂ = 0.5. The output is †",
+        "options": [
+          "35",
+          "40",
+          "45",
+          "50"
+        ],
+        "answer": 1,
+        "explanation": "(0.25·20 + 0.5·50)/0.75 = 30/0.75 = 40."
+      },
+      {
+        "question": "Product implication (scaling) instead of min (clipping) †",
+        "options": [
+          "changes the inputs",
+          "removes the output set",
+          "makes membership negative",
+          "keeps the shape of the output set"
+        ],
+        "answer": 3,
+        "explanation": "Scaling multiplies the set by the firing strength."
+      },
+      {
+        "question": "If no rule fires (all strengths are 0), the centroid is",
+        "options": [
+          "0",
+          "1",
+          "the maximum",
+          "undefined (0/0), so a default output is needed"
+        ],
+        "answer": 3,
+        "explanation": "The area is zero."
+      },
+      {
+        "question": "Using the worked sets, at T = 25 °C the strongest rule is",
+        "options": [
+          "Cold → Low",
+          "Warm → Medium",
+          "Hot → High",
+          "none"
+        ],
+        "answer": 1,
+        "explanation": "μWarm = 0.5 is larger than μHot = 0.25."
+      },
+      {
+        "question": "'Tall to degree 0.7' means",
+        "options": [
+          "the person belongs to the set 'tall' to degree 0.7",
+          "a 70% chance the person is tall",
+          "the person is 70% of the average height",
+          "tall = 70 cm"
+        ],
+        "answer": 0,
+        "explanation": "It is a degree of truth, not a probability."
+      },
+      {
+        "question": "With A = 0.3 and B = 0.8, NOT(A AND B) and (NOT A) OR (NOT B) using min and max are",
+        "options": [
+          "0.7 and 0.7",
+          "0.7 and 0.2",
+          "0.24 and 0.7",
+          "0.3 and 0.8"
+        ],
+        "answer": 0,
+        "explanation": "min = 0.3, NOT = 0.7; NOT A = 0.7, NOT B = 0.2, max = 0.7 (De Morgan holds)."
+      },
+      {
+        "question": "Triangle (0, 0, 20). What is μ(0)?",
+        "options": [
+          "0",
+          "0.5",
+          "1",
+          "undefined"
+        ],
+        "answer": 2,
+        "explanation": "The peak is at x = 0, so the membership is 1."
+      },
+      {
+        "question": "The centroid of a symmetric triangle (30, 50, 70) is",
+        "options": [
+          "30",
+          "50",
+          "70",
+          "100"
+        ],
+        "answer": 1,
+        "explanation": "A symmetric shape balances at its centre."
+      },
+      {
+        "question": "A complete rule base for 3 inputs with 3 sets each has",
+        "options": [
+          "9 rules",
+          "27 rules",
+          "81 rules",
+          "6 rules"
+        ],
+        "answer": 1,
+        "explanation": "3³ = 27 (the rule explosion)."
+      }
+    ]
+  },
+  "AI-4": {
+    "pre": [
+      {
+        "question": "Genetic algorithms are inspired by",
+        "options": [
+          "electric circuits",
+          "gravity",
+          "sound waves",
+          "natural selection and evolution"
+        ],
+        "answer": 3,
+        "explanation": "They mimic selection, crossover and mutation."
+      },
+      {
+        "question": "In a GA, a chromosome represents",
+        "options": [
+          "the fitness function",
+          "the mutation rate",
+          "one candidate solution",
+          "the stopping rule"
+        ],
+        "answer": 2,
+        "explanation": "Each chromosome encodes one solution."
+      },
+      {
+        "question": "The fitness function measures",
+        "options": [
+          "how good a solution is",
+          "the population size",
+          "how long the code runs",
+          "the number of cities"
+        ],
+        "answer": 0,
+        "explanation": "Higher fitness means a better solution."
+      },
+      {
+        "question": "Crossover",
+        "options": [
+          "deletes the population",
+          "combines parts of two parents",
+          "flips a coin only",
+          "sorts the cities"
+        ],
+        "answer": 1,
+        "explanation": "It mixes parent genes to make offspring."
+      },
+      {
+        "question": "The goal of the traveling salesperson problem is to find",
+        "options": [
+          "the shortest tour visiting each city once and returning",
+          "the longest route",
+          "the nearest city",
+          "a tour with repeats"
+        ],
+        "answer": 0,
+        "explanation": "It minimises the closed tour length."
+      }
+    ],
+    "post": [
+      {
+        "question": "The main purpose of mutation is to",
+        "options": [
+          "copy the best individual",
+          "stop the search",
+          "sort the population",
+          "add small random changes and keep diversity"
+        ],
+        "answer": 3,
+        "explanation": "Mutation introduces variation."
+      },
+      {
+        "question": "One generation is",
+        "options": [
+          "one cycle of selection, crossover and mutation giving a new population",
+          "one city",
+          "one chromosome",
+          "one fitness value"
+        ],
+        "answer": 0,
+        "explanation": "A generation produces the next population."
+      },
+      {
+        "question": "A TSP tour is usually encoded as",
+        "options": [
+          "a binary number",
+          "a single number",
+          "a permutation of city numbers",
+          "a decision tree"
+        ],
+        "answer": 2,
+        "explanation": "Each city appears once in an order."
+      },
+      {
+        "question": "A common fitness for TSP is",
+        "options": [
+          "the tour length",
+          "the number of cities",
+          "1 divided by the tour length",
+          "the mutation rate"
+        ],
+        "answer": 2,
+        "explanation": "Shorter tours get higher fitness."
+      },
+      {
+        "question": "Elitism means",
+        "options": [
+          "the best individuals are copied unchanged to the next generation",
+          "mutation is turned off",
+          "all parents are removed",
+          "the population doubles"
+        ],
+        "answer": 0,
+        "explanation": "It protects the best solutions."
+      },
+      {
+        "question": "In roulette wheel selection, an individual's chance is proportional to its",
+        "options": [
+          "age",
+          "fitness",
+          "position",
+          "length of name"
+        ],
+        "answer": 1,
+        "explanation": "More fit means a larger slice."
+      },
+      {
+        "question": "Tournament selection",
+        "options": [
+          "picks the worst",
+          "picks k random individuals and keeps the best",
+          "picks all",
+          "uses no randomness"
+        ],
+        "answer": 1,
+        "explanation": "The best of the sample wins."
+      },
+      {
+        "question": "The population size is",
+        "options": [
+          "the number of cities",
+          "the mutation rate",
+          "the number of generations",
+          "the number of individuals in each generation"
+        ],
+        "answer": 3,
+        "explanation": "It is the count of chromosomes."
+      },
+      {
+        "question": "In the best-fitness plot, the curve usually",
+        "options": [
+          "oscillates wildly forever",
+          "falls to zero",
+          "rises quickly and then flattens",
+          "is always flat"
+        ],
+        "answer": 2,
+        "explanation": "Fast early progress, then slow improvement."
+      },
+      {
+        "question": "A genetic algorithm is",
+        "options": [
+          "a stochastic population-based search without a guarantee of optimality",
+          "guaranteed to find the optimum",
+          "a deterministic exact method",
+          "a neural network"
+        ],
+        "answer": 0,
+        "explanation": "It is heuristic and random."
+      },
+      {
+        "question": "Square with A(0,0), B(0,3), C(4,3), D(4,0). The length of tour A-B-C-D-A is",
+        "options": [
+          "12",
+          "14",
+          "16",
+          "18"
+        ],
+        "answer": 1,
+        "explanation": "3 + 4 + 3 + 4 = 14."
+      },
+      {
+        "question": "How many distinct symmetric tours exist for 5 cities?",
+        "options": [
+          "5",
+          "12",
+          "24",
+          "120"
+        ],
+        "answer": 1,
+        "explanation": "(5 − 1)!/2 = 12."
+      },
+      {
+        "question": "Fitness values 1, 2, 3 and 4. The roulette probability of the fittest individual is",
+        "options": [
+          "0.25",
+          "0.3",
+          "0.4",
+          "0.5"
+        ],
+        "answer": 2,
+        "explanation": "4/10 = 0.4."
+      },
+      {
+        "question": "Order crossover with P1 = [1 2 3 4 5 6 7 8], P2 = [3 7 5 1 6 8 2 4] and the segment in positions 3–5 of P1 gives the child",
+        "options": [
+          "[1 6 3 4 5 7 8 2]",
+          "[3 7 5 1 6 8 2 4]",
+          "[1 2 3 4 5 6 7 8]",
+          "[1 6 3 4 5 8 2 7]"
+        ],
+        "answer": 3,
+        "explanation": "Fill after the segment with 8, 2, 7, 1, 6 in P2 order."
+      },
+      {
+        "question": "Swap positions 2 and 5 of [1 2 3 4 5]. The result is",
+        "options": [
+          "[1 5 3 4 2]",
+          "[5 2 3 4 1]",
+          "[1 2 3 5 4]",
+          "[2 1 3 4 5]"
+        ],
+        "answer": 0,
+        "explanation": "Values at positions 2 and 5 change places."
+      },
+      {
+        "question": "Ordinary one-point crossover is unsuitable for permutations because it",
+        "options": [
+          "can create duplicated or missing cities",
+          "is too slow",
+          "needs no parents",
+          "always keeps the best"
+        ],
+        "answer": 0,
+        "explanation": "The child may not be a valid tour."
+      },
+      {
+        "question": "A very high mutation rate makes the GA behave like",
+        "options": [
+          "a greedy search",
+          "gradient descent",
+          "an exact solver",
+          "a nearly random search"
+        ],
+        "answer": 3,
+        "explanation": "Good solutions are destroyed too often."
+      },
+      {
+        "question": "A mutation rate of zero tends to cause",
+        "options": [
+          "faster optimum",
+          "random search",
+          "premature convergence",
+          "larger population"
+        ],
+        "answer": 2,
+        "explanation": "Diversity disappears and the search stalls."
+      },
+      {
+        "question": "Increasing the population size generally gives",
+        "options": [
+          "less diversity and fewer evaluations",
+          "exact answers",
+          "no change",
+          "more diversity and more evaluations per generation"
+        ],
+        "answer": 3,
+        "explanation": "More individuals need more fitness evaluations."
+      },
+      {
+        "question": "A population of 100 has 50 mating pairs and a crossover rate of 0.8. About how many pairs are crossed over?",
+        "options": [
+          "8",
+          "40",
+          "50",
+          "80"
+        ],
+        "answer": 1,
+        "explanation": "0.8 × 50 = 40."
+      },
+      {
+        "question": "For 10 cities, the number of distinct symmetric tours is",
+        "options": [
+          "9! = 362,880",
+          "10!/2",
+          "10! = 3,628,800",
+          "9!/2 = 181,440"
+        ],
+        "answer": 3,
+        "explanation": "(n − 1)!/2 with n = 10."
+      },
+      {
+        "question": "For 20 cities, checking 10⁹ tours per second, brute force takes about",
+        "options": [
+          "2 years",
+          "1 hour",
+          "1 second",
+          "2 million years"
+        ],
+        "answer": 0,
+        "explanation": "19!/2 ≈ 6.1 × 10¹⁶ tours / 10⁹ per s ≈ 6.1 × 10⁷ s ≈ 1.9 years."
+      },
+      {
+        "question": "Increasing the tournament size k generally",
+        "options": [
+          "raises selection pressure",
+          "lowers selection pressure",
+          "has no effect",
+          "removes mutation"
+        ],
+        "answer": 0,
+        "explanation": "The best of a larger sample is usually fitter."
+      },
+      {
+        "question": "A GA with population 50 and 200 generations, evaluating every new individual, needs about",
+        "options": [
+          "250",
+          "10,000",
+          "50,000",
+          "200,000"
+        ],
+        "answer": 1,
+        "explanation": "50 × 200 = 10,000 evaluations."
+      },
+      {
+        "question": "The best and average fitness lines meet and stay flat early. This suggests",
+        "options": [
+          "a perfect solution",
+          "too many cities",
+          "a bug in the distance",
+          "premature convergence from lost diversity"
+        ],
+        "answer": 3,
+        "explanation": "The population has become alike."
+      },
+      {
+        "question": "Reversing one segment of a symmetric tour (a 2-opt style move) changes †",
+        "options": [
+          "1 edge",
+          "2 edges",
+          "all edges",
+          "no edges"
+        ],
+        "answer": 1,
+        "explanation": "Two edges are removed and two are added."
+      },
+      {
+        "question": "Tour lengths 10, 20 and 20 with fitness = 1/L. The roulette probability of the first tour is",
+        "options": [
+          "0.2",
+          "0.33",
+          "0.5",
+          "0.75"
+        ],
+        "answer": 2,
+        "explanation": "0.1/(0.1 + 0.05 + 0.05) = 0.5."
+      },
+      {
+        "question": "Population 50 with 2 elites. The number of newly created offspring per generation is",
+        "options": [
+          "2",
+          "25",
+          "48",
+          "50"
+        ],
+        "answer": 2,
+        "explanation": "50 − 2 = 48."
+      },
+      {
+        "question": "The schema theorem † states that short, low-order schemata with above-average fitness",
+        "options": [
+          "disappear",
+          "are mutated first",
+          "receive exponentially more trials in later generations",
+          "never cross over"
+        ],
+        "answer": 2,
+        "explanation": "This is Holland's building-block argument."
+      },
+      {
+        "question": "A memetic algorithm † improves a GA by",
+        "options": [
+          "removing crossover",
+          "lowering the population",
+          "using only mutation",
+          "applying local search such as 2-opt to offspring"
+        ],
+        "answer": 3,
+        "explanation": "It hybridises evolution with local improvement."
+      }
+    ]
+  },
+  "AI-5": {
+    "pre": [
+      {
+        "question": "A reinforcement-learning agent learns by",
+        "options": [
+          "trial and error using rewards",
+          "labelled examples only",
+          "copying a teacher exactly",
+          "clustering"
+        ],
+        "answer": 0,
+        "explanation": "It improves from reward feedback."
+      },
+      {
+        "question": "The goal of an RL agent is to maximise",
+        "options": [
+          "the number of states",
+          "the cumulative (discounted) reward",
+          "the table size",
+          "the exploration rate"
+        ],
+        "answer": 1,
+        "explanation": "It maximises the expected return."
+      },
+      {
+        "question": "In ε-greedy, ε is the probability of",
+        "options": [
+          "choosing the best action",
+          "stopping",
+          "choosing a random action",
+          "resetting"
+        ],
+        "answer": 2,
+        "explanation": "ε controls exploration."
+      },
+      {
+        "question": "Q(s, a) represents",
+        "options": [
+          "the number of states",
+          "the reward only",
+          "the learning rate",
+          "the expected return of taking action a in state s"
+        ],
+        "answer": 3,
+        "explanation": "It is the action value."
+      },
+      {
+        "question": "A policy is",
+        "options": [
+          "a table of rewards",
+          "a type of reward",
+          "a mapping from states to actions",
+          "the learning rate"
+        ],
+        "answer": 2,
+        "explanation": "A policy says what to do in each state."
+      }
+    ],
+    "post": [
+      {
+        "question": "The basic elements of RL are",
+        "options": [
+          "inputs, outputs, labels",
+          "features, targets, loss",
+          "nodes, edges, weights",
+          "states, actions, rewards"
+        ],
+        "answer": 3,
+        "explanation": "These are the core signals."
+      },
+      {
+        "question": "A Q-table has size",
+        "options": [
+          "number of states + number of actions",
+          "number of episodes",
+          "number of states × number of actions",
+          "number of rewards"
+        ],
+        "answer": 2,
+        "explanation": "One entry per state-action pair."
+      },
+      {
+        "question": "The learning rate α controls",
+        "options": [
+          "how much each update moves Q toward the target",
+          "the number of states",
+          "the grid size",
+          "the reward size"
+        ],
+        "answer": 0,
+        "explanation": "A larger α means larger steps."
+      },
+      {
+        "question": "With γ = 0, an agent cares only about",
+        "options": [
+          "the final reward",
+          "the immediate reward",
+          "the policy",
+          "exploration"
+        ],
+        "answer": 1,
+        "explanation": "Future rewards are multiplied by 0."
+      },
+      {
+        "question": "Exploration means",
+        "options": [
+          "using the best known action",
+          "resetting the table",
+          "trying actions to gather information",
+          "reducing α"
+        ],
+        "answer": 2,
+        "explanation": "It is trying new actions."
+      },
+      {
+        "question": "Exploitation means",
+        "options": [
+          "stopping early",
+          "always acting randomly",
+          "ignoring rewards",
+          "choosing the best-known action"
+        ],
+        "answer": 3,
+        "explanation": "It uses current knowledge."
+      },
+      {
+        "question": "Q-learning is",
+        "options": [
+          "model-free and off-policy",
+          "model-based and on-policy",
+          "supervised",
+          "unsupervised clustering"
+        ],
+        "answer": 0,
+        "explanation": "It needs no transition model and learns the greedy policy."
+      },
+      {
+        "question": "In the lab, the Reset button",
+        "options": [
+          "adds more states",
+          "clears the learned Q-values",
+          "increases the reward",
+          "changes the slip only"
+        ],
+        "answer": 1,
+        "explanation": "Training starts again from zero."
+      },
+      {
+        "question": "Reaching the goal state usually",
+        "options": [
+          "ends the episode",
+          "doubles the reward",
+          "resets α",
+          "removes the walls"
+        ],
+        "answer": 0,
+        "explanation": "The goal is terminal."
+      },
+      {
+        "question": "The greedy path in the grid follows",
+        "options": [
+          "random arrows",
+          "the longest route",
+          "the best-action arrow in each cell",
+          "the walls"
+        ],
+        "answer": 2,
+        "explanation": "It uses argmax Q."
+      },
+      {
+        "question": "α = 0.5, γ = 0.9, Q = 0. The first update at s2 (r = 10, terminal) gives Q(s2,R) =",
+        "options": [
+          "0",
+          "5",
+          "9",
+          "10"
+        ],
+        "answer": 1,
+        "explanation": "0 + 0.5 × (10 − 0) = 5."
+      },
+      {
+        "question": "Next, from s1 moving to s2 (r = 0), with Q(s2,R) = 5, gives Q(s1,R) =",
+        "options": [
+          "2.25",
+          "4.5",
+          "5",
+          "0"
+        ],
+        "answer": 0,
+        "explanation": "0.5 × (0.9 × 5) = 2.25."
+      },
+      {
+        "question": "Rewards 0, 0, 10 with γ = 0.9 give a return of",
+        "options": [
+          "10",
+          "9",
+          "8.1",
+          "7.29"
+        ],
+        "answer": 2,
+        "explanation": "0.9² × 10 = 8.1."
+      },
+      {
+        "question": "With ε = 0.1 and 4 actions, the probability of picking the greedy action is",
+        "options": [
+          "0.9",
+          "0.925",
+          "0.975",
+          "1"
+        ],
+        "answer": 1,
+        "explanation": "0.9 + 0.1/4 = 0.925."
+      },
+      {
+        "question": "Goal reward 10, γ = 0.9. Q* for a cell 3 steps from the goal is",
+        "options": [
+          "10",
+          "9",
+          "8.1",
+          "7.29"
+        ],
+        "answer": 2,
+        "explanation": "10 × 0.9² = 8.1."
+      },
+      {
+        "question": "With slip probability 0.2, the agent moves in the intended direction with probability",
+        "options": [
+          "0.2",
+          "0.5",
+          "0.8",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "1 − 0.2 = 0.8."
+      },
+      {
+        "question": "Raising γ toward 1 makes the agent",
+        "options": [
+          "more short-sighted",
+          "ignore the goal",
+          "stop learning",
+          "value distant rewards more"
+        ],
+        "answer": 3,
+        "explanation": "Future rewards are discounted less."
+      },
+      {
+        "question": "A very high ε results in",
+        "options": [
+          "larger Q-table",
+          "a perfect policy",
+          "no learning",
+          "a lower average return because the agent wanders"
+        ],
+        "answer": 3,
+        "explanation": "Too much random action keeps returns low."
+      },
+      {
+        "question": "If ε = 0 and all Q start at 0, the agent",
+        "options": [
+          "may never discover the goal or a better path",
+          "explores widely",
+          "always finds the best path",
+          "learns faster"
+        ],
+        "answer": 0,
+        "explanation": "Without exploration it can stay stuck."
+      },
+      {
+        "question": "The average-return plot per episode usually",
+        "options": [
+          "stays constant",
+          "rises as the policy improves",
+          "falls to zero",
+          "is random"
+        ],
+        "answer": 1,
+        "explanation": "Better policies earn more reward."
+      },
+      {
+        "question": "Q = 2, r = 1, γ = 0.9, max Q′ = 5, α = 0.1. The updated Q is",
+        "options": [
+          "2.35",
+          "2.5",
+          "3.5",
+          "5.5"
+        ],
+        "answer": 0,
+        "explanation": "2 + 0.1 × (5.5 − 2) = 2.35."
+      },
+      {
+        "question": "In the same update the TD error is",
+        "options": [
+          "0.35",
+          "2",
+          "3.5",
+          "5.5"
+        ],
+        "answer": 2,
+        "explanation": "Target 5.5 minus Q 2."
+      },
+      {
+        "question": "With α = 1 in a deterministic world, the update becomes",
+        "options": [
+          "Q = Q",
+          "Q = α",
+          "Q = 0",
+          "Q = r + γ max Q′"
+        ],
+        "answer": 3,
+        "explanation": "The old value is replaced by the target."
+      },
+      {
+        "question": "Q-learning converges to Q* if",
+        "options": [
+          "ε = 0 always",
+          "every state-action pair is visited infinitely often and α decays suitably",
+          "γ = 1",
+          "the grid is square"
+        ],
+        "answer": 1,
+        "explanation": "These are the classic conditions [2]."
+      },
+      {
+        "question": "SARSA † differs from Q-learning because it",
+        "options": [
+          "is model-based",
+          "needs no reward",
+          "has no α",
+          "uses the action actually taken next instead of the max"
+        ],
+        "answer": 3,
+        "explanation": "SARSA is on-policy."
+      },
+      {
+        "question": "A 10 × 10 grid with 4 actions needs a Q-table of",
+        "options": [
+          "40 entries",
+          "100 entries",
+          "400 entries",
+          "1,000 entries"
+        ],
+        "answer": 2,
+        "explanation": "100 × 4 = 400."
+      },
+      {
+        "question": "A DQN † replaces the Q-table with",
+        "options": [
+          "a neural network trained with replay and a target network",
+          "a lookup list",
+          "a decision tree",
+          "a fuzzy rule base"
+        ],
+        "answer": 0,
+        "explanation": "It approximates Q for large state spaces."
+      },
+      {
+        "question": "For a terminal next state, the Q-learning target is",
+        "options": [
+          "r + γ max Q′",
+          "r",
+          "γ",
+          "0"
+        ],
+        "answer": 1,
+        "explanation": "There is no future return after the end."
+      },
+      {
+        "question": "In cliff-walking style tasks †, with ε-greedy exploration, Q-learning typically learns",
+        "options": [
+          "the optimal greedy path next to the cliff edge",
+          "only random moves",
+          "the safest long path (that is SARSA)",
+          "nothing"
+        ],
+        "answer": 0,
+        "explanation": "Q-learning learns the greedy optimum while exploration may cause falls."
+      },
+      {
+        "question": "Goal reward 8, γ = 0.5. Q* for a cell 3 steps from the goal is",
+        "options": [
+          "8",
+          "4",
+          "2",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "8 × 0.5² = 2."
+      }
+    ]
+  },
+  "AI-6": {
+    "pre": [
+      {
+        "question": "OCR converts",
+        "options": [
+          "speech to text",
+          "text to images",
+          "images of text to machine-readable text",
+          "audio to video"
+        ],
+        "answer": 2,
+        "explanation": "OCR reads text from images."
+      },
+      {
+        "question": "Binarization turns an image into",
+        "options": [
+          "colour",
+          "audio",
+          "3D",
+          "two levels, black and white"
+        ],
+        "answer": 3,
+        "explanation": "Pixels become ink or background."
+      },
+      {
+        "question": "Segmentation splits an image into",
+        "options": [
+          "lines, words or characters",
+          "colours",
+          "layers of a network",
+          "epochs"
+        ],
+        "answer": 0,
+        "explanation": "It finds the text units."
+      },
+      {
+        "question": "CER measures",
+        "options": [
+          "colour accuracy",
+          "the error rate at character level",
+          "speed",
+          "image size"
+        ],
+        "answer": 1,
+        "explanation": "Character error rate."
+      },
+      {
+        "question": "Which condition hurts OCR accuracy most?",
+        "options": [
+          "High resolution",
+          "Clear print",
+          "Heavy blur and noise",
+          "Dark text on a white page"
+        ],
+        "answer": 2,
+        "explanation": "Blur and noise destroy character shapes."
+      }
+    ],
+    "post": [
+      {
+        "question": "The usual order of OCR stages is",
+        "options": [
+          "preprocess, segment, recognise",
+          "recognise, segment, preprocess",
+          "segment, preprocess, recognise",
+          "recognise only"
+        ],
+        "answer": 0,
+        "explanation": "Clean first, then cut, then read."
+      },
+      {
+        "question": "A grayscale pixel has",
+        "options": [
+          "three colour values",
+          "a letter",
+          "only 0 or 1",
+          "one intensity from 0 to 255"
+        ],
+        "answer": 3,
+        "explanation": "Grayscale stores brightness."
+      },
+      {
+        "question": "In binarization, the threshold is used to",
+        "options": [
+          "compress the file",
+          "rotate the image",
+          "decide which pixels are ink and which are background",
+          "recognise letters"
+        ],
+        "answer": 2,
+        "explanation": "Pixels are compared with T."
+      },
+      {
+        "question": "Skew means that",
+        "options": [
+          "the image is too bright",
+          "the text lines are tilted",
+          "characters are missing",
+          "the file is large"
+        ],
+        "answer": 1,
+        "explanation": "The page is rotated."
+      },
+      {
+        "question": "Noise in an image is",
+        "options": [
+          "the recognised text",
+          "sharp edges",
+          "random specks and variations",
+          "the threshold"
+        ],
+        "answer": 2,
+        "explanation": "It is unwanted random variation."
+      },
+      {
+        "question": "Per-character confidence shows",
+        "options": [
+          "how certain the recogniser is about a character",
+          "the image size",
+          "the number of lines",
+          "the threshold"
+        ],
+        "answer": 0,
+        "explanation": "It is the model's probability."
+      },
+      {
+        "question": "Otsu's method",
+        "options": [
+          "trains a CNN",
+          "selects a global threshold automatically",
+          "rotates text",
+          "removes blur"
+        ],
+        "answer": 1,
+        "explanation": "It maximises between-class variance."
+      },
+      {
+        "question": "In the lab, the recogniser",
+        "options": [
+          "is trained live",
+          "is rule-based only",
+          "is chosen by the user",
+          "is pretrained and not trained here"
+        ],
+        "answer": 3,
+        "explanation": "The lab runs a fixed model."
+      },
+      {
+        "question": "Scanning at about 300 dpi instead of 72 dpi generally",
+        "options": [
+          "lowers accuracy",
+          "hides noise",
+          "has no effect",
+          "improves accuracy"
+        ],
+        "answer": 3,
+        "explanation": "More detail helps the recogniser."
+      },
+      {
+        "question": "Handwriting is usually harder than print because",
+        "options": [
+          "it is colourful",
+          "shapes vary much more between writers",
+          "it is larger",
+          "it has no letters"
+        ],
+        "answer": 1,
+        "explanation": "Variation is large."
+      },
+      {
+        "question": "Gray row [30, 200, 120, 250, 90] with T = 128 and ink ≤ T gives",
+        "options": [
+          "[1,0,1,0,1]",
+          "[0,1,0,1,0]",
+          "[1,1,1,1,1]",
+          "[0,0,0,0,0]"
+        ],
+        "answer": 0,
+        "explanation": "30, 120 and 90 are ≤ 128."
+      },
+      {
+        "question": "Reference HELLO WORLD (11 characters), output HELL0 W0RLD. The CER is",
+        "options": [
+          "0.09",
+          "0.18",
+          "0.27",
+          "0.50"
+        ],
+        "answer": 1,
+        "explanation": "2 substitutions / 11 = 0.18."
+      },
+      {
+        "question": "Reference CAT, output CT. The CER is",
+        "options": [
+          "0",
+          "1/3",
+          "2/3",
+          "1"
+        ],
+        "answer": 1,
+        "explanation": "One deletion out of 3 characters."
+      },
+      {
+        "question": "Column profile [0, 3, 4, 0, 0, 5, 2, 0]. The number of characters found is",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 1,
+        "explanation": "Two ink groups separated by gaps."
+      },
+      {
+        "question": "A threshold that is too low usually",
+        "options": [
+          "has no effect",
+          "fills the background with ink",
+          "breaks strokes and loses parts of characters",
+          "rotates the text"
+        ],
+        "answer": 2,
+        "explanation": "Few pixels count as ink."
+      },
+      {
+        "question": "A threshold that is too high usually",
+        "options": [
+          "removes all text",
+          "deskews the page",
+          "sharpens text",
+          "turns background and noise into ink"
+        ],
+        "answer": 3,
+        "explanation": "Too many pixels count as ink."
+      },
+      {
+        "question": "Increasing blur generally",
+        "options": [
+          "colours the image",
+          "improves the CER",
+          "removes skew",
+          "merges strokes and lowers confidence"
+        ],
+        "answer": 3,
+        "explanation": "Edges and details are lost."
+      },
+      {
+        "question": "A 500-pixel text line is tilted by 2°. The drift is about",
+        "options": [
+          "2 px",
+          "17 px",
+          "100 px",
+          "500 px"
+        ],
+        "answer": 1,
+        "explanation": "500 × tan 2° ≈ 17.5."
+      },
+      {
+        "question": "A median filter is best at removing",
+        "options": [
+          "blur",
+          "skew",
+          "salt-and-pepper noise",
+          "colour"
+        ],
+        "answer": 2,
+        "explanation": "It replaces each pixel by the local median."
+      },
+      {
+        "question": "Touching characters mainly cause",
+        "options": [
+          "segmentation errors where two characters are read as one",
+          "faster OCR",
+          "higher confidence",
+          "better threshold"
+        ],
+        "answer": 0,
+        "explanation": "Gaps disappear from the projection profile."
+      },
+      {
+        "question": "CTC frames H H − E E − L L − L − O O decode to",
+        "options": [
+          "HELO",
+          "HELLO",
+          "HHEELLLOO",
+          "HLLO"
+        ],
+        "answer": 1,
+        "explanation": "Collapse repeats, remove blanks; the blank between the two L runs keeps both L."
+      },
+      {
+        "question": "S = 3, D = 1, I = 2 and N = 40 characters. The CER is",
+        "options": [
+          "0.05",
+          "0.10",
+          "0.15",
+          "0.20"
+        ],
+        "answer": 2,
+        "explanation": "6/40 = 0.15."
+      },
+      {
+        "question": "CER can exceed 1 when",
+        "options": [
+          "the text is short",
+          "the image is clear",
+          "the threshold is low",
+          "there are many insertions"
+        ],
+        "answer": 3,
+        "explanation": "Errors can exceed the reference length."
+      },
+      {
+        "question": "Otsu's method picks the threshold that",
+        "options": [
+          "is always 128",
+          "maximises the between-class variance",
+          "minimises image size",
+          "removes noise"
+        ],
+        "answer": 1,
+        "explanation": "It separates ink and background best."
+      },
+      {
+        "question": "Adaptive thresholding † is useful when",
+        "options": [
+          "the lighting is uneven or shadowed",
+          "the image is perfect",
+          "the text is rotated only",
+          "text is handwritten only"
+        ],
+        "answer": 0,
+        "explanation": "A local T adapts to each region."
+      },
+      {
+        "question": "A CRNN † is made of",
+        "options": [
+          "a fuzzy rule base",
+          "only a decision tree",
+          "a clustering step",
+          "a CNN, a recurrent layer and CTC"
+        ],
+        "answer": 3,
+        "explanation": "Convolution, sequence model and alignment loss."
+      },
+      {
+        "question": "Reference \"the cat sat\", output \"the cut sat\". The WER and CER are about",
+        "options": [
+          "0.33 and 0.09",
+          "0.09 and 0.33",
+          "0.33 and 0.33",
+          "1 and 1"
+        ],
+        "answer": 0,
+        "explanation": "1 of 3 words; 1 of 11 characters."
+      },
+      {
+        "question": "A dictionary or language model in post-processing can",
+        "options": [
+          "raise the threshold",
+          "rotate the image",
+          "correct HELL0 to HELLO from context",
+          "remove noise pixels"
+        ],
+        "answer": 2,
+        "explanation": "Context helps choose likely words."
+      },
+      {
+        "question": "TrOCR † reads text with",
+        "options": [
+          "an image Transformer encoder and a text Transformer decoder",
+          "template matching",
+          "a projection profile",
+          "a median filter"
+        ],
+        "answer": 0,
+        "explanation": "It is an end-to-end Transformer model."
+      },
+      {
+        "question": "Segmentation-free recognisers (CTC) are preferred for cursive text because they",
+        "options": [
+          "ignore confidence",
+          "need no model",
+          "avoid unreliable character cutting",
+          "use a higher threshold"
+        ],
+        "answer": 2,
+        "explanation": "Connected letters cannot be cut reliably."
+      }
+    ]
+  },
+  "AI-7": {
+    "pre": [
+      {
+        "question": "Pose estimation finds",
+        "options": [
+          "the colour of clothing",
+          "the speed of the camera",
+          "the person's name",
+          "the positions of body joints (keypoints)"
+        ],
+        "answer": 3,
+        "explanation": "It locates body keypoints."
+      },
+      {
+        "question": "A keypoint output has",
+        "options": [
+          "x, y and a confidence score",
+          "only a label",
+          "only a colour",
+          "a sound"
+        ],
+        "answer": 0,
+        "explanation": "Position and score."
+      },
+      {
+        "question": "The skeleton is drawn by",
+        "options": [
+          "deleting keypoints",
+          "colouring the image",
+          "joining related keypoints with lines",
+          "cropping the image"
+        ],
+        "answer": 2,
+        "explanation": "Edges connect joints."
+      },
+      {
+        "question": "A minimum-confidence threshold",
+        "options": [
+          "trains the model",
+          "hides keypoints with a score below it",
+          "rotates the image",
+          "makes the image sharper"
+        ],
+        "answer": 1,
+        "explanation": "Low-score keypoints are not shown."
+      },
+      {
+        "question": "The input to PoseNet is",
+        "options": [
+          "a sound clip",
+          "a text file",
+          "an image or a video frame",
+          "a table"
+        ],
+        "answer": 2,
+        "explanation": "It processes pictures."
+      }
+    ],
+    "post": [
+      {
+        "question": "PoseNet, as in the COCO set, detects how many keypoints?",
+        "options": [
+          "5",
+          "10",
+          "17",
+          "33"
+        ],
+        "answer": 2,
+        "explanation": "COCO has 17 keypoints."
+      },
+      {
+        "question": "A confidence score lies between",
+        "options": [
+          "0 and 1",
+          "−1 and 1",
+          "0 and 100",
+          "1 and 10"
+        ],
+        "answer": 0,
+        "explanation": "It is a probability-like score."
+      },
+      {
+        "question": "The elbow joint lies between the",
+        "options": [
+          "knee and ankle",
+          "hip and knee",
+          "nose and ear",
+          "shoulder and wrist"
+        ],
+        "answer": 3,
+        "explanation": "Elbow connects upper arm and forearm."
+      },
+      {
+        "question": "A heat map shows",
+        "options": [
+          "the colour of the image",
+          "where a keypoint is likely to be",
+          "the temperature of the room",
+          "the number of people"
+        ],
+        "answer": 1,
+        "explanation": "High values mark likely positions."
+      },
+      {
+        "question": "Raising the minimum confidence generally",
+        "options": [
+          "shows fewer keypoints",
+          "shows more keypoints",
+          "has no effect",
+          "rotates the skeleton"
+        ],
+        "answer": 0,
+        "explanation": "Fewer joints pass the threshold."
+      },
+      {
+        "question": "A pretrained model is",
+        "options": [
+          "a decision tree",
+          "trained live in the lab",
+          "untrained",
+          "trained on a large dataset beforehand"
+        ],
+        "answer": 3,
+        "explanation": "The lab uses fixed weights."
+      },
+      {
+        "question": "A multi-person model",
+        "options": [
+          "draws no skeleton",
+          "works only on one person",
+          "finds more than one pose in an image",
+          "needs no image"
+        ],
+        "answer": 2,
+        "explanation": "It handles several people."
+      },
+      {
+        "question": "A joint angle is computed from",
+        "options": [
+          "one keypoint",
+          "three keypoints",
+          "seventeen keypoints",
+          "the image size"
+        ],
+        "answer": 1,
+        "explanation": "The joint and its two neighbours."
+      },
+      {
+        "question": "In the lab, only the model's",
+        "options": [
+          "inference runs live",
+          "training runs live",
+          "data collection runs live",
+          "labelling runs live"
+        ],
+        "answer": 0,
+        "explanation": "The model is pretrained."
+      },
+      {
+        "question": "Which one is a COCO keypoint?",
+        "options": [
+          "Belly button",
+          "Left ankle",
+          "Top of head",
+          "Mid spine"
+        ],
+        "answer": 1,
+        "explanation": "Left ankle is one of the 17."
+      },
+      {
+        "question": "Scores: nose 0.98, left wrist 0.42, right wrist 0.15, left knee 0.67. With a threshold of 0.5, how many keypoints are drawn?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 1,
+        "explanation": "Only 0.98 and 0.67 pass."
+      },
+      {
+        "question": "The mean of the scores 0.98, 0.42, 0.15 and 0.67 is about",
+        "options": [
+          "0.45",
+          "0.56",
+          "0.67",
+          "0.98"
+        ],
+        "answer": 1,
+        "explanation": "2.22/4 = 0.555."
+      },
+      {
+        "question": "Elbow (0,0), shoulder (0,−4), wrist (3,0). The elbow angle is",
+        "options": [
+          "0°",
+          "45°",
+          "90°",
+          "180°"
+        ],
+        "answer": 2,
+        "explanation": "The vectors are perpendicular."
+      },
+      {
+        "question": "Elbow (0,0), shoulder (1,0), wrist (1,1). The angle is",
+        "options": [
+          "30°",
+          "45°",
+          "60°",
+          "90°"
+        ],
+        "answer": 1,
+        "explanation": "cos θ = 1/√2."
+      },
+      {
+        "question": "Input 257 px and output stride 16. The heat map has size",
+        "options": [
+          "16 × 16",
+          "17 × 17",
+          "257 × 257",
+          "32 × 32"
+        ],
+        "answer": 1,
+        "explanation": "(257 − 1)/16 + 1 = 17."
+      },
+      {
+        "question": "Offset vectors in PoseNet",
+        "options": [
+          "change the threshold",
+          "colour the skeleton",
+          "count people",
+          "refine a keypoint's position within a coarse heat-map cell"
+        ],
+        "answer": 3,
+        "explanation": "They give sub-cell accuracy."
+      },
+      {
+        "question": "Heat-map cell column 8 and row 5, stride 16, offset (+6, −4). The keypoint is at",
+        "options": [
+          "(128, 80)",
+          "(134, 76)",
+          "(134, 84)",
+          "(122, 76)"
+        ],
+        "answer": 1,
+        "explanation": "(8·16 + 6, 5·16 − 4) = (134, 76)."
+      },
+      {
+        "question": "A partly hidden (occluded) joint typically gets",
+        "options": [
+          "a lower confidence score or a wrong position",
+          "a high score always",
+          "exactly 1",
+          "no keypoint type"
+        ],
+        "answer": 0,
+        "explanation": "Hidden joints are hard to see."
+      },
+      {
+        "question": "A straight arm gives an elbow angle close to",
+        "options": [
+          "0°",
+          "90°",
+          "180°",
+          "360°"
+        ],
+        "answer": 2,
+        "explanation": "Shoulder, elbow and wrist lie almost on a line."
+      },
+      {
+        "question": "12 of 17 predicted keypoints are within the PCK distance. The PCK is about",
+        "options": [
+          "12%",
+          "50%",
+          "70.6%",
+          "85%"
+        ],
+        "answer": 2,
+        "explanation": "12/17 = 0.706."
+      },
+      {
+        "question": "A bottom-up multi-person method",
+        "options": [
+          "detects all keypoints first and then groups them into people",
+          "detects each person first and then the pose",
+          "needs one camera per person",
+          "needs no heat map"
+        ],
+        "answer": 0,
+        "explanation": "PoseNet-style decoding is bottom-up."
+      },
+      {
+        "question": "u = (1, 0), v = (−1, 1). The angle between them is",
+        "options": [
+          "45°",
+          "90°",
+          "135°",
+          "180°"
+        ],
+        "answer": 2,
+        "explanation": "cos θ = −1/√2, so θ = 135°."
+      },
+      {
+        "question": "A single camera gives only 2D keypoints, so a joint angle †",
+        "options": [
+          "is the exact 3D angle",
+          "is unaffected by the view",
+          "is always 90°",
+          "depends on the viewing direction because depth is lost"
+        ],
+        "answer": 3,
+        "explanation": "Foreshortening changes the 2D angle."
+      },
+      {
+        "question": "OKS † is used to",
+        "options": [
+          "draw the skeleton",
+          "train the model",
+          "scale keypoint errors by object size and keypoint type to compare poses",
+          "choose the threshold"
+        ],
+        "answer": 2,
+        "explanation": "It is the COCO keypoint similarity score."
+      },
+      {
+        "question": "Lowering the threshold from 0.5 to 0.2 tends to",
+        "options": [
+          "remove all keypoints",
+          "change the model",
+          "increase accuracy for sure",
+          "add more low-confidence and sometimes wrong keypoints"
+        ],
+        "answer": 3,
+        "explanation": "More uncertain keypoints pass."
+      },
+      {
+        "question": "A heat-map output has one 17 × 17 grid for each of 17 keypoints. The number of heat-map values is",
+        "options": [
+          "289",
+          "4,913",
+          "17",
+          "83,521"
+        ],
+        "answer": 1,
+        "explanation": "17 × 17 × 17 = 4,913."
+      },
+      {
+        "question": "BlazePose † predicts",
+        "options": [
+          "33 body landmarks",
+          "5 keypoints",
+          "only the face",
+          "1 keypoint"
+        ],
+        "answer": 0,
+        "explanation": "BlazePose is a 33-landmark model."
+      },
+      {
+        "question": "Running the model in the browser helps privacy because",
+        "options": [
+          "it hides the user's face",
+          "the image is deleted by the camera",
+          "it needs no model",
+          "images need not be sent to a server"
+        ],
+        "answer": 3,
+        "explanation": "Inference stays on the device."
+      },
+      {
+        "question": "Knee-angle jitter between video frames can be reduced by",
+        "options": [
+          "a lower threshold only",
+          "moving-average smoothing",
+          "rotating the image",
+          "removing the heat map"
+        ],
+        "answer": 1,
+        "explanation": "Smoothing averages the noise."
+      },
+      {
+        "question": "Knee angles per frame: 170, 150, 95, 150, 172. With the rule 'below 100° then above 160°', the number of squats counted is",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "5"
+        ],
+        "answer": 1,
+        "explanation": "One full down-and-up cycle."
+      }
+    ]
+  },
+  "AI-8": {
+    "pre": [
+      {
+        "question": "Object detection gives",
+        "options": [
+          "only one label for the image",
+          "boxes, class labels and scores",
+          "only colours",
+          "only the image size"
+        ],
+        "answer": 1,
+        "explanation": "It localises and classifies objects."
+      },
+      {
+        "question": "YOLO stands for",
+        "options": [
+          "You Only Learn Once",
+          "Yet Another Learning Object",
+          "Your Object Layer Output",
+          "You Only Look Once"
+        ],
+        "answer": 3,
+        "explanation": "It detects in one pass."
+      },
+      {
+        "question": "IoU measures",
+        "options": [
+          "training time",
+          "image brightness",
+          "the overlap between two boxes",
+          "number of classes"
+        ],
+        "answer": 2,
+        "explanation": "Intersection over union."
+      },
+      {
+        "question": "Non-maximum suppression removes",
+        "options": [
+          "duplicate overlapping boxes",
+          "the best box",
+          "the image",
+          "the classes"
+        ],
+        "answer": 0,
+        "explanation": "It keeps the best box of each overlapping group."
+      },
+      {
+        "question": "Raising the confidence threshold results in",
+        "options": [
+          "more detections",
+          "no change",
+          "fewer detections",
+          "larger boxes"
+        ],
+        "answer": 2,
+        "explanation": "Low-score boxes are removed."
+      }
+    ],
+    "post": [
+      {
+        "question": "YOLO predicts boxes",
+        "options": [
+          "with one forward pass of a network",
+          "by sliding a classifier over thousands of regions",
+          "by hand",
+          "without any network"
+        ],
+        "answer": 0,
+        "explanation": "It is a single-stage detector."
+      },
+      {
+        "question": "In YOLO, the grid cell responsible for an object is the one",
+        "options": [
+          "at the top-left",
+          "chosen at random",
+          "with the lowest score",
+          "containing the object's centre"
+        ],
+        "answer": 3,
+        "explanation": "The centre cell predicts the object."
+      },
+      {
+        "question": "The IoU formula is",
+        "options": [
+          "union / intersection",
+          "intersection × union",
+          "intersection / union",
+          "union − intersection"
+        ],
+        "answer": 2,
+        "explanation": "Overlap area divided by combined area."
+      },
+      {
+        "question": "The value of IoU always lies between",
+        "options": [
+          "−1 and 1",
+          "0 and 1",
+          "0 and 100",
+          "1 and 10"
+        ],
+        "answer": 1,
+        "explanation": "From no overlap to identical boxes."
+      },
+      {
+        "question": "A box's confidence score in YOLO is",
+        "options": [
+          "the IoU threshold",
+          "the box area",
+          "the grid size",
+          "objectness × class probability"
+        ],
+        "answer": 3,
+        "explanation": "It combines two predictions."
+      },
+      {
+        "question": "NMS keeps",
+        "options": [
+          "the lowest-scoring box",
+          "the highest-scoring box in an overlapping group",
+          "all boxes",
+          "the largest box"
+        ],
+        "answer": 1,
+        "explanation": "It suppresses lower-scoring overlaps."
+      },
+      {
+        "question": "A bounding box is usually described by",
+        "options": [
+          "x, y, width and height (or two corners)",
+          "colour and size",
+          "only its centre",
+          "its class only"
+        ],
+        "answer": 0,
+        "explanation": "These numbers fix the rectangle."
+      },
+      {
+        "question": "In the lab, the two draggable boxes show",
+        "options": [
+          "the training loss",
+          "the class names",
+          "IoU computed live",
+          "the grid size"
+        ],
+        "answer": 2,
+        "explanation": "The overlap changes as you drag."
+      },
+      {
+        "question": "Compared with classification, detection also",
+        "options": [
+          "gives one label",
+          "ignores the class",
+          "uses no image",
+          "finds where each object is and can find many objects"
+        ],
+        "answer": 3,
+        "explanation": "It adds localisation."
+      },
+      {
+        "question": "mAP stands for",
+        "options": [
+          "maximum accuracy percent",
+          "mean absolute prediction",
+          "mean average precision",
+          "minimum area per prediction"
+        ],
+        "answer": 2,
+        "explanation": "Mean of AP over the classes."
+      },
+      {
+        "question": "A = (0,0)–(4,4), B = (2,2)–(6,6). The IoU is about",
+        "options": [
+          "0.14",
+          "0.25",
+          "0.50",
+          "1.00"
+        ],
+        "answer": 0,
+        "explanation": "4/28 ≈ 0.14."
+      },
+      {
+        "question": "The IoU of two identical boxes is",
+        "options": [
+          "0",
+          "0.5",
+          "1",
+          "undefined"
+        ],
+        "answer": 2,
+        "explanation": "Intersection equals union."
+      },
+      {
+        "question": "The IoU of two boxes that do not touch is",
+        "options": [
+          "0",
+          "0.5",
+          "1",
+          "−1"
+        ],
+        "answer": 0,
+        "explanation": "There is no overlap."
+      },
+      {
+        "question": "A = (0,0)–(4,4) and B = (1,1)–(3,3) inside A. The IoU is",
+        "options": [
+          "0.25",
+          "0.5",
+          "0.75",
+          "1"
+        ],
+        "answer": 0,
+        "explanation": "4/16 = 0.25."
+      },
+      {
+        "question": "B1 (0.90), B2 (0.75, IoU 0.70 with B1), B3 (0.60, IoU 0.10 with B1). NMS with IoU threshold 0.5 keeps",
+        "options": [
+          "B1 only",
+          "B1 and B3",
+          "B2 and B3",
+          "all three"
+        ],
+        "answer": 1,
+        "explanation": "B2 overlaps B1 too much; B3 does not."
+      },
+      {
+        "question": "Raising the NMS IoU threshold from 0.5 to 0.9",
+        "options": [
+          "removes more boxes",
+          "changes the classes",
+          "removes all boxes",
+          "keeps more overlapping boxes, so more duplicates remain"
+        ],
+        "answer": 3,
+        "explanation": "Boxes are suppressed only if they overlap more than 0.9."
+      },
+      {
+        "question": "Lowering the confidence threshold generally",
+        "options": [
+          "reduces recall",
+          "changes the grid",
+          "removes duplicates",
+          "increases detections and false positives"
+        ],
+        "answer": 3,
+        "explanation": "More low-score boxes pass."
+      },
+      {
+        "question": "YOLOv1 with S = 7, B = 2, C = 20 outputs how many numbers?",
+        "options": [
+          "980",
+          "1,470",
+          "2,940",
+          "7,000"
+        ],
+        "answer": 1,
+        "explanation": "7 × 7 × (2 × 5 + 20) = 1,470."
+      },
+      {
+        "question": "TP = 8 and FP = 2. The precision is",
+        "options": [
+          "0.2",
+          "0.5",
+          "0.8",
+          "1.0"
+        ],
+        "answer": 2,
+        "explanation": "8/(8 + 2)."
+      },
+      {
+        "question": "TP = 8 and FN = 4. The recall is about",
+        "options": [
+          "0.33",
+          "0.50",
+          "0.67",
+          "0.80"
+        ],
+        "answer": 2,
+        "explanation": "8/12 = 0.67."
+      },
+      {
+        "question": "A 13 × 13 grid, 5 anchors and 80 classes give an output size of",
+        "options": [
+          "845",
+          "13 × 13 × 5 × 85 = 71,825",
+          "13 × 13 × 85",
+          "13 × 13 × 80"
+        ],
+        "answer": 1,
+        "explanation": "Each box has 5 + 80 = 85 values."
+      },
+      {
+        "question": "The number of raw boxes for a 13 × 13 grid with 5 anchors is",
+        "options": [
+          "65",
+          "169",
+          "845",
+          "1,470"
+        ],
+        "answer": 2,
+        "explanation": "13 × 13 × 5 = 845."
+      },
+      {
+        "question": "A very low NMS IoU threshold (for example 0.1) most risks",
+        "options": [
+          "keeping many duplicates",
+          "a lower IoU",
+          "raising the confidence",
+          "removing true boxes of nearby objects"
+        ],
+        "answer": 3,
+        "explanation": "Boxes of separate but close objects overlap a little and are suppressed."
+      },
+      {
+        "question": "Two real people overlap with IoU 0.6 between their boxes and NMS uses 0.5. The result is",
+        "options": [
+          "one person is suppressed and missed",
+          "both kept",
+          "both removed",
+          "a new box added"
+        ],
+        "answer": 0,
+        "explanation": "The lower-scoring box has IoU > 0.5."
+      },
+      {
+        "question": "COCO mAP@0.5:0.95 † is the mean of AP over",
+        "options": [
+          "1 threshold",
+          "10 IoU thresholds from 0.50 to 0.95",
+          "5 classes",
+          "80 images"
+        ],
+        "answer": 1,
+        "explanation": "Steps of 0.05 give 10 thresholds."
+      },
+      {
+        "question": "NMS-free (end-to-end) detectors † such as YOLOv10 and YOLO26",
+        "options": [
+          "need no training",
+          "have no confidence score",
+          "output final boxes without a separate NMS step",
+          "use more NMS"
+        ],
+        "answer": 2,
+        "explanation": "One-to-one assignment makes duplicates unlikely."
+      },
+      {
+        "question": "The YOLO training loss † combines",
+        "options": [
+          "box coordinate, objectness and class terms",
+          "only the classes",
+          "only the image size",
+          "the NMS threshold"
+        ],
+        "answer": 0,
+        "explanation": "Localisation, confidence and classification."
+      },
+      {
+        "question": "In the lab, detections on sample images are",
+        "options": [
+          "computed live by training",
+          "typed by hand",
+          "random",
+          "precomputed from a pretrained YOLO and labelled as such"
+        ],
+        "answer": 3,
+        "explanation": "Only IoU, thresholds and NMS run live."
+      },
+      {
+        "question": "Class-wise NMS means",
+        "options": [
+          "boxes of different classes suppress each other",
+          "all classes share one box",
+          "only boxes of the same class are compared",
+          "NMS is skipped"
+        ],
+        "answer": 2,
+        "explanation": "A dog box does not remove a cat box."
+      },
+      {
+        "question": "Greedy NMS with n boxes needs, in the worst case, about",
+        "options": [
+          "O(1) comparisons",
+          "O(n) comparisons",
+          "O(2ⁿ) comparisons",
+          "O(n²) comparisons"
+        ],
+        "answer": 3,
+        "explanation": "Each kept box is compared with all remaining ones."
+      }
+    ]
+  }
+,
   "DL-1": {
     "pre": [
       {
@@ -7837,10 +10973,30 @@ const questionBanks: Record<string, ExperimentQuizBank> = {
   }
 };
 
+const dlQuestionKeyMap: Record<string, string> = {
+  'DL-1': 'DL-3',
+  'DL-2': 'DL-4',
+  'DL-3': 'DL-5',
+  'DL-4': 'DL-6',
+  'DL-5': 'DL-7',
+  'DL-6': 'DL-8',
+  'DL-7': 'DL-9',
+};
+
 export function getQuizQuestions(code: string, phase: QuizPhase): QuizQuestion[] {
-  return questionBanks[code]?.[phase] ?? [];
+  const mappedCode = dlQuestionKeyMap[code] ?? code;
+  const questions = questionBanks[mappedCode]?.[phase] ?? [];
+  if (phase === 'post' && /^(AI|ML|DL)-/.test(code)) {
+    return [
+      ...questions.slice(0, 4),
+      ...questions.slice(10, 13),
+      ...questions.slice(20, 23),
+    ];
+  }
+  return questions;
 }
 
 export function hasQuizBank(code: string): boolean {
-  return Boolean(questionBanks[code]);
+  const mappedCode = dlQuestionKeyMap[code] ?? code;
+  return Boolean(questionBanks[mappedCode]);
 }

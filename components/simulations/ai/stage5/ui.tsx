@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent } from 'react'
 import type { ReactNode } from 'react'
+import './stage5.css'
 
 export function Experiment({ code, title, objective, children }: {
   code: string; title: string; objective: string; children: ReactNode
@@ -26,13 +27,13 @@ export function Panel({ title, children, className = '' }: {
 export function Observations({ headers, children, empty, onClear }: {
   headers: string[]; children: ReactNode; empty: boolean; onClear: () => void
 }) {
+  if (empty) return null
   return <Panel title="Observations" className="observations">
-    {empty ? <p className="muted">No observations recorded yet.</p> :
-      <div className="table-scroll" tabIndex={0} aria-label="Observation table">
-        <table><thead><tr>{headers.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
-          <tbody>{children}</tbody></table>
-      </div>}
-    {!empty && <button type="button" onClick={onClear}>Clear observations</button>}
+    <div className="table-scroll" tabIndex={0} aria-label="Observation table">
+      <table><thead><tr>{headers.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+        <tbody>{children}</tbody></table>
+    </div>
+    <button type="button" onClick={onClear}>Clear observations</button>
   </Panel>
 }
 

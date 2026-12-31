@@ -297,7 +297,7 @@ export default function Dl9Sim() {
     <main className={styles.root}>
       <header className={styles.header}>
         <div>
-          <span className={styles.eyebrow}>DEEP LEARNING · DL-9</span>
+          <span className={styles.eyebrow}>DEEP LEARNING · DL-7</span>
           <h1>Tiny Transformer Explorer</h1>
           <p>
             Explore masked language modelling, token prediction, and

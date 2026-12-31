@@ -178,7 +178,7 @@ export default function Dl8Sim() {
     <main className={styles.container}>
       <header className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>DEEP LEARNING · DL-8</p>
+          <p className={styles.eyebrow}>DEEP LEARNING · DL-6</p>
           <h2>Inception-ResNet Feature Map Explorer</h2>
           <p className={styles.subtitle}>
             Explore how a deep convolutional neural network transforms an

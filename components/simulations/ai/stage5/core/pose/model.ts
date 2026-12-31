@@ -1,6 +1,4 @@
 import * as tf from '@tensorflow/tfjs'
-import '@tensorflow/tfjs-backend-cpu'
-import '@tensorflow/tfjs-backend-webgl'
 import contract from './contract.json' with { type: 'json' }
 import { decodePose, sameShape } from './decode'
 import type { OutputRole, OutputTensor, PoseTensors } from './decode'

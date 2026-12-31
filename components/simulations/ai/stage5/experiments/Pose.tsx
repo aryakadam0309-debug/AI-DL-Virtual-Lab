@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import './pose.css'
 import contract from '../core/pose/contract.json' with { type: 'json' }
 import { filterPose, heatMap, labels } from '../core/pose/decode'
 import type { Keypoint, Pose as DecodedPose } from '../core/pose/decode'

@@ -303,7 +303,7 @@ export default function Dl4Sim() {
     <div className={styles.container}>
       <header className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>DEEP LEARNING · DL-4</p>
+          <p className={styles.eyebrow}>DEEP LEARNING · DL-2</p>
           <h2>Overfitting and Regularization</h2>
           <p>
             Explore how model complexity and regularization affect

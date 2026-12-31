@@ -292,7 +292,7 @@ setResult({
     <main className={styles.container}>
       <header className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>DEEP LEARNING · DL-5</p>
+          <p className={styles.eyebrow}>DEEP LEARNING · DL-3</p>
           <h2>Autoencoder Explorer</h2>
           <p className={styles.description}>
             Explore how an autoencoder compresses an image into a latent
@@ -300,7 +300,7 @@ setResult({
           </p>
         </div>
         <span className={styles.status}>
-          {runtimeReady ? "Runtime ready" : "Runtime loads on first run"}
+          784 → {selectedModel.latentSize} ({(784 / selectedModel.latentSize).toFixed(1)}× compression) · {runtimeReady ? "Runtime ready" : "Loads on first run"}
         </span>
       </header>
 
