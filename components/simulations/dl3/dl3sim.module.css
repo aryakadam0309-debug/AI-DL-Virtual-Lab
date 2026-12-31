@@ -1,0 +1,464 @@
+
+.simulation {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  color: #49363a;
+}
+
+.header {
+  padding: 4px 0 8px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #986071;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.header h2 {
+  margin: 0;
+  color: #54333e;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.intro {
+  margin: 8px 0 0;
+  color: #806e6c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.controls,
+.panel,
+.learningCard {
+  border: 1px solid #e8dcd5;
+  border-radius: 13px;
+  background: #fffdfb;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.3fr;
+  align-items: end;
+  gap: 20px;
+  padding: 18px;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.controlGroup label,
+.rangeHeading label {
+  color: #654b50;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.controlGroup select {
+  width: 100%;
+  min-height: 39px;
+  padding: 0 10px;
+  border: 1px solid #ddc9c6;
+  border-radius: 7px;
+  background: #fff;
+  color: #49363a;
+  font: inherit;
+  font-size: 13px;
+}
+
+.controlGroup select:disabled,
+.controlGroup input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.rangeHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rangeHeading strong {
+  color: #8d4e60;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.controlGroup input[type="range"],
+.stepControl input[type="range"] {
+  width: 100%;
+  accent-color: #92566a;
+  cursor: pointer;
+}
+
+.rangeEnds {
+  display: flex;
+  justify-content: space-between;
+  color: #a18d88;
+  font-size: 10px;
+}
+
+.comparisonToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+  color: #71585c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.comparisonToggle input {
+  accent-color: #92566a;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.8fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 18px;
+}
+
+.panel h3,
+.learningCard h3 {
+  margin: 0;
+  color: #583943;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.panelHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panelHeading p {
+  margin: 5px 0 0;
+  color: #927e79;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.legendDot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 50%;
+}
+
+.chartWrap {
+  width: 100%;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.axisLabel {
+  fill: #927f79;
+  font-size: 11px;
+}
+
+.axisTitle {
+  fill: #79645f;
+  font-size: 11px;
+}
+
+.chartLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 4px 0 18px;
+  color: #806d69;
+  font-size: 11px;
+}
+
+.chartLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chartLegend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.startKey {
+  background: #7c6b61;
+}
+
+.currentKey {
+  background: #a34d62;
+}
+
+.minimumKey {
+  background: #3d806b;
+}
+
+.stepControl {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #eee4de;
+}
+
+.stepControl label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #725b5e;
+  font-size: 12px;
+}
+
+.stepControl label strong {
+  color: #8d4e60;
+  font-variant-numeric: tabular-nums;
+}
+
+.runControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.runControls button {
+  padding: 8px 15px;
+  border: 1px solid #dfcbc8;
+  border-radius: 7px;
+  background: #fff;
+  color: #704b56;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.runControls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.runControls .runButton {
+  border-color: #800000;
+  background: #800000;
+  color: #fff;
+}
+
+.runControls .runButton:hover {
+  background: #650000;
+}
+
+.runControls .pauseButton {
+  border-color: #b47742;
+  background: #b47742;
+  color: #fff;
+}
+
+.runControls .resetButton:hover,
+.runControls .stepButton:hover {
+  background: #f8eef0;
+}
+
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sideColumn .panel {
+  padding: 17px;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0e7e2;
+}
+
+.metric:first-of-type {
+  margin-top: 8px;
+}
+
+.metric:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.metric span {
+  color: #8c7974;
+  font-size: 12px;
+}
+
+.metric strong {
+  color: #754858;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sideColumn .panel p {
+  margin: 11px 0 0;
+  color: #806e69;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.sideColumn .panel p strong {
+  color: #8d4e60;
+}
+
+.comparisonList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.comparisonRow {
+  display: grid;
+  grid-template-columns: 105px minmax(40px, 1fr) 55px;
+  align-items: center;
+  gap: 12px;
+}
+
+.comparisonName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #70575a;
+  font-size: 12px;
+}
+
+.comparisonName span {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.barTrack {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f1e9e4;
+}
+
+.barFill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+.lossValue {
+  color: #65464f;
+  text-align: right;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: 18px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid #eee4de;
+  color: #927e79;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.learningCard {
+  padding: 18px 20px;
+  background: #fdf7f3;
+}
+
+.learningCard ul {
+  display: grid;
+  gap: 9px;
+  margin: 13px 0 0;
+  padding-left: 19px;
+  color: #806b68;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.learningCard li::marker {
+  color: #a36576;
+}
+
+@media (max-width: 800px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sideColumn {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .header h2 {
+    font-size: 21px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    padding: 15px;
+  }
+
+  .comparisonToggle {
+    grid-column: auto;
+  }
+
+  .sideColumn {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .comparisonRow {
+    grid-template-columns: 85px minmax(35px, 1fr) 48px;
+    gap: 8px;
+  }
+
+  .chartLegend {
+    gap: 10px;
+  }
+
+  .runControls button {
+    flex: 1 1 40%;
+  }
+}

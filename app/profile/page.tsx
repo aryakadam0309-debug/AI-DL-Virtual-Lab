@@ -1,7 +1,9 @@
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import { ArrowRight, BrainCircuit, Calculator, ChartNoAxesCombined, Compass, FlaskConical, Sparkles } from 'lucide-react'
 import { Header } from '@/components/lab-app'
 import { domainDescriptions, experiments, type Domain } from '@/lib/experiments'
+import { createClient } from '@/lib/supabase/server'
 
 const domainIcons: Record<Domain, typeof Calculator> = {
   Mathematics: Calculator,
@@ -9,6 +11,7 @@ const domainIcons: Record<Domain, typeof Calculator> = {
   'Machine Learning': Compass,
   'Deep Learning': BrainCircuit,
   'Artificial Intelligence': Sparkles,
+  'Soft Computing': FlaskConical,
 }
 
 const domainSlugs: Record<Domain, string> = {
@@ -17,6 +20,7 @@ const domainSlugs: Record<Domain, string> = {
   'Machine Learning': 'machine-learning',
   'Deep Learning': 'deep-learning',
   'Artificial Intelligence': 'artificial-intelligence',
+  'Soft Computing': 'soft-computing',
 }
 
 const recommendations = experiments.filter((experiment) => experiment.implementationStatus === 'Interactive').slice(0, 3)
@@ -25,21 +29,43 @@ function EmptyState({ children }: { children: React.ReactNode }) {
   return <div className="profile-empty"><p>{children}</p></div>
 }
 
-export default function ProfilePage() {
+export default async function ProfilePage() {
+  const supabase = await createClient()
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) {
+    redirect('/auth/sign-in')
+  }
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('full_name, role')
+    .eq('id', user.id)
+    .single()
+
+  const displayName = profile?.full_name || user.email?.split('@')[0] || 'Student'
   return (
     <>
       <Header />
       <main className="profile-page">
         <div className="profile-shell">
           <section className="profile-header" aria-labelledby="profile-title">
-            <div className="profile-avatar" aria-hidden="true">?</div>
+            <div className="profile-avatar" aria-hidden="true">{displayName.charAt(0).toUpperCase()}</div>
             <div className="profile-identity">
               <p className="profile-kicker">STUDENT PROFILE</p>
-              <h1 id="profile-title">Guest learner</h1>
-              <p className="profile-muted">No account or profile information is connected yet.</p>
-              <div className="profile-tags"><span>Course not set</span><span>Branch not set</span><span>Academic year not set</span></div>
+              <h1 id="profile-title">{displayName}</h1>
+              <p className="profile-muted">{user.email}</p>
+              <div className="profile-tags"><span>{profile?.role || 'student'}</span></div>
             </div>
-            <div className="profile-auth-actions"><Link className="profile-button profile-primary" href="/auth/sign-in">Sign In</Link><Link className="profile-button" href="/auth/register">Create Account</Link><p id="profile-edit-note">Sign in to edit your profile and save learning progress.</p></div>
+            <div className="profile-auth-actions">
+              <form action="/auth/signout" method="post">
+                <button type="submit" className="profile-button">Sign Out</button>
+              </form>
+              <p id="profile-edit-note">Your profile is synced with Supabase Auth.</p>
+            </div>
           </section>
 
           <section className="profile-section" aria-labelledby="stats-title">

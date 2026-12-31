@@ -1,0 +1,82 @@
+.toggle,
+.drawControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.toggle {
+  font-weight: 450;
+}
+
+.drawControls {
+  margin-top: 13px;
+  color: #806e72;
+  font-size: 11px;
+}
+
+.plotFrame {
+  fill: none;
+  stroke: #bca8a7;
+  stroke-width: 1;
+}
+
+.decisionEdge {
+  stroke: #292129;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.lossPath {
+  fill: none;
+  stroke: #74243a;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.weightList {
+  margin-top: 14px;
+}
+
+.weightList h4,
+.confusion h4 {
+  margin: 0 0 8px;
+  color: #74243a;
+  font-size: 13px;
+}
+
+.weightList > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 9px;
+  border-bottom: 1px solid #ead8d3;
+  color: #806e72;
+  font-size: 11px;
+}
+
+.weightList strong {
+  color: #39252b;
+  font-variant-numeric: tabular-nums;
+}
+
+.confusion {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.confusion h4 {
+  grid-column: 1 / -1;
+}
+
+.confusion > *:not(h4) {
+  padding: 8px 5px;
+  border-radius: 6px;
+  background: #f8eee8;
+  color: #39252b;
+  font-size: 10px;
+  text-align: center;
+}

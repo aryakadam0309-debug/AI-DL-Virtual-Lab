@@ -1,0 +1,131 @@
+.bootstrapToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #39252b;
+  font-size: 12px;
+}
+
+.testErrorLine,
+.oobErrorLine {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.testErrorLine {
+  stroke: #74243a;
+}
+
+.oobErrorLine {
+  stroke: #3d7191;
+  stroke-dasharray: 6 4;
+}
+
+.testKey,
+.oobKey {
+  display: inline-block;
+  width: 18px;
+  border-top: 3px solid #74243a;
+}
+
+.oobKey {
+  border-color: #3d7191;
+  border-top-style: dashed;
+}
+
+.plotFrame {
+  fill: none;
+  stroke: #bca8a7;
+  stroke-width: 1;
+}
+
+.treeScroll {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid #f0e5e1;
+  border-radius: 8px;
+  background: #fffaf7;
+}
+
+.treeSvg {
+  display: block;
+  max-width: none;
+  height: auto;
+}
+
+.treeEdge {
+  stroke: #bca8a7;
+  stroke-width: 1.3;
+}
+
+.splitNode {
+  fill: #f4e8e4;
+  stroke: #a24d64;
+  stroke-width: 1.2;
+}
+
+.leafZero {
+  fill: #e5eff4;
+  stroke: #3d7191;
+  stroke-width: 1.2;
+}
+
+.leafOne {
+  fill: #f4e6eb;
+  stroke: #a24d64;
+  stroke-width: 1.2;
+}
+
+.treeLabel {
+  fill: #39252b;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.treeSubLabel {
+  fill: #806e72;
+  font-size: 9px;
+}
+
+.importance {
+  max-width: 660px;
+  margin: 14px auto 0;
+}
+
+.importance h4 {
+  margin: 0 0 9px;
+  color: #74243a;
+  font-size: 12px;
+}
+
+.importanceRow {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 9px;
+  margin: 7px 0;
+  color: #806e72;
+  font-size: 10px;
+}
+
+.importanceRow strong {
+  color: #39252b;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.barTrack {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f3e8e3;
+}
+
+.barTrack i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #a24d64;
+}

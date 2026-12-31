@@ -1,0 +1,43 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.iteration {
+  margin-left: auto;
+  color: #806e72;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.plotFrame {
+  fill: #fffaf7;
+  stroke: #ead8d3;
+}
+
+.centroid {
+  transition: transform 250ms ease;
+}
+
+.centroid circle {
+  transition: cx 250ms ease, cy 250ms ease;
+}
+
+.chartLine {
+  fill: none;
+  stroke: #74243a;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.chartDot {
+  fill: #a24d64;
+}

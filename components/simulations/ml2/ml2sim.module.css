@@ -1,0 +1,62 @@
+.modeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.interactivePlot {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.checkControl {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 450;
+}
+
+.plotFrame {
+  fill: none;
+  stroke: #cbb8b6;
+  stroke-width: 1;
+}
+
+.trainLine,
+.testLine {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.trainLine,
+.trainKey {
+  stroke: #74243a;
+  background: #74243a;
+}
+
+.testLine,
+.testKey {
+  stroke: #3d7191;
+  background: #3d7191;
+  stroke-dasharray: 6 4;
+}
+
+.trainDot {
+  fill: #74243a;
+}
+
+.testDot {
+  fill: #fff;
+  stroke: #3d7191;
+  stroke-width: 1.5;
+}
+
+.trainKey,
+.testKey {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+}
